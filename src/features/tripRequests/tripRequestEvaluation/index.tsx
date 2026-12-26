@@ -42,8 +42,8 @@ export default function TripRequestEval() {
 
         await approvedItineraryRequest(id || formData.id as number, approverId);
 
+        // The request stays approved. Only "Reject" sets approved to false.
         if (id || formData.id){
-            await deleteItineraryRequest(id || formData.id as number);
             await deleteItinerary(formData);
         }
         const updatedTripRequests = await getAllItineraryRequest();
