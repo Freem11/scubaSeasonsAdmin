@@ -6,17 +6,25 @@ import { deleteItinerary, getItineraryByIdRequest, updateItinerary } from "../..
 import { TripRequest } from "../../../shared/entities/tripRequest";
 import {  approvedItineraryRequest, deleteItineraryRequest, getAllItineraryRequest } from "../../../api/supabase/itineraryRequestSupabaseCalls";
 import { TripRequestsContext } from "../../../state/tripRequestEvals/tripRequestContext";
-import { UserProfileContext } from "../../../state/userProfileContext";
+import { SessionContext } from "../../../state/sessionContext";
+import { toast } from "react-toastify";
 import TripRequestEvalView from "./view";
 import { Form } from "./form";
 
 export default function TripRequestEval() {
     const { selectedTripRequest, setSelectedTripRequest } = useContext(SelectedTripRequestContext)
     const { setTripRequests} = useContext(TripRequestsContext)
-    const {profile} = useContext(UserProfileContext)
+    const { activeSession } = useContext(SessionContext)
     const [oldTripValues, setOldTripValues] = useState<TripRequest | null>(null)
 
     const validateTripRequest = async (id: number | undefined, formData: Form) => {
+        // Stop before the first write: an approval must record the approver.
+        const approverId = activeSession?.user?.id;
+        if (!approverId) {
+            toast.error("Trip request not approved: no signed-in user id. Sign in again.");
+            return;
+        }
+
         await updateItinerary({
             id: formData.id || id,
             startDate: formData.startDate,
@@ -32,7 +40,7 @@ export default function TripRequestEval() {
             OriginalItineraryID: formData.OriginalItineraryID
         });
 
-        await approvedItineraryRequest(id || formData.id as number, profile?.UserID);
+        await approvedItineraryRequest(id || formData.id as number, approverId);
 
         if (id || formData.id){
             await deleteItineraryRequest(id || formData.id as number);

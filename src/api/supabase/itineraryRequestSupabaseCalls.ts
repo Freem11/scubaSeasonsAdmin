@@ -29,7 +29,7 @@ export const deleteItineraryRequest = async (id: number) => {
   return {data: response.data, error: response.error};
 };
 
-export const approvedItineraryRequest = async (id: number, userId?: string) => {
+export const approvedItineraryRequest = async (id: number, userId: string) => {
   const response = await supabase
   .from('itineraryRequests')
   .update({
