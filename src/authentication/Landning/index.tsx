@@ -1,11 +1,10 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 import { Provider } from '@supabase/supabase-js';
-import { SessionContext } from '../../state/sessionContext';
+import { useSessionStore } from '../../state/useSessionStore';
 import LandingPageView from './view';
 import { SliderContext } from '../../shared/ui/slider/context';
 import { socialSignIn } from '../../api/supabase/authenticateSupabaseCalls';
 import { createProfile, grabProfileById } from '../../api/supabase/accountSupabaseCalls';
-import { UserProfileContext } from '../../state/userProfileContext';
 import { ActiveSession } from '../../shared/entities/session';
 
 /**
@@ -17,21 +16,20 @@ type SessionPayload = ActiveSession & { session?: ActiveSession };
 
 export default function LandingPage() {
   const { goToSlide } = useContext(SliderContext);
-  const { setActiveSession } = useContext(SessionContext);
-  const { setProfile } = useContext(UserProfileContext);
+  const setSession = useSessionStore((s) => s.setSession);
 
   async function getSocialSignIn(provider: Provider) {
     const signInData = socialSignIn(provider);
-    if (signInData) handleSupabaseSetup(signInData as unknown as SessionPayload, setActiveSession);
+    if (signInData) handleSupabaseSetup(signInData as unknown as SessionPayload, setSession);
   }
 
-  async function handleSupabaseSetup(sessionToken: SessionPayload, setActiveSession: React.Dispatch<React.SetStateAction<ActiveSession | null>>) {
+  async function handleSupabaseSetup(sessionToken: SessionPayload, setSession: (session: ActiveSession | null) => void) {
     if (sessionToken) {
       await localStorage.setItem('token', JSON.stringify(sessionToken));
       if (sessionToken.session) {
-        setActiveSession(sessionToken.session);
+        setSession(sessionToken.session);
       } else {
-        setActiveSession(sessionToken);
+        setSession(sessionToken);
       }
       let sanitizeData;
       if (sessionToken.session) {
@@ -54,7 +52,6 @@ export default function LandingPage() {
   return (
     <LandingPageView
       goToSlide={goToSlide}
-      setProfile={setProfile}
       socialSignIn={getSocialSignIn}
     />
   );

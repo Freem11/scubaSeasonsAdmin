@@ -6,7 +6,7 @@ import { deleteItinerary, getItineraryByIdRequest, updateItinerary } from "../..
 import { TripRequest } from "../../../shared/entities/tripRequest";
 import {  approvedItineraryRequest, deleteItineraryRequest, getAllItineraryRequest } from "../../../api/supabase/itineraryRequestSupabaseCalls";
 import { TripRequestsContext } from "../../../state/tripRequestEvals/tripRequestContext";
-import { SessionContext } from "../../../state/sessionContext";
+import { useSessionStore } from "../../../state/useSessionStore";
 import { toast } from "react-toastify";
 import TripRequestEvalView from "./view";
 import { Form } from "./form";
@@ -14,12 +14,12 @@ import { Form } from "./form";
 export default function TripRequestEval() {
     const { selectedTripRequest, setSelectedTripRequest } = useContext(SelectedTripRequestContext)
     const { setTripRequests} = useContext(TripRequestsContext)
-    const { activeSession } = useContext(SessionContext)
+    const session = useSessionStore((s) => s.session)
     const [oldTripValues, setOldTripValues] = useState<TripRequest | null>(null)
 
     const validateTripRequest = async (id: number | undefined, formData: Form) => {
         // Stop before the first write: an approval must record the approver.
-        const approverId = activeSession?.user?.id;
+        const approverId = session?.user?.id;
         if (!approverId) {
             toast.error("Trip request not approved: no signed-in user id. Sign in again.");
             return;

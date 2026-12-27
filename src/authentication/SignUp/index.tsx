@@ -4,12 +4,12 @@ import { Form } from './form';
 import SignUpPageView from './view';
 import { register, sessionCheck } from '../../api/supabase/authenticateSupabaseCalls';
 import { createProfile } from '../../api/supabase/accountSupabaseCalls';
-import { SessionContext } from '../../state/sessionContext';
+import { useSessionStore } from '../../state/useSessionStore';
 import { toast } from 'react-toastify';
 import screenData from '../../shared/strings.json';
 
 export default function SignUpPage() {
-  const { setActiveSession } = useContext(SessionContext);
+  const setSession = useSessionStore((s) => s.setSession);
   const { goToSlide } = useContext(SliderContext);
 
   const onSubmit = async (data: Form) => {
@@ -27,7 +27,7 @@ export default function SignUpPage() {
         'token',
         JSON.stringify(session.refresh_token),
       );
-      setActiveSession(session);
+      setSession(session);
     } else {
       toast.error(screenData.SignUpPage.signUpError);
     }

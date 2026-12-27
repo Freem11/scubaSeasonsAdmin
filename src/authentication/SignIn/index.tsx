@@ -2,14 +2,14 @@ import { useContext } from 'react';
 import { SliderContext } from '../../shared/ui/slider/context';
 import { Form } from './form';
 import { sessionCheck, signInStandard } from '../../api/supabase/authenticateSupabaseCalls';
-import { SessionContext } from '../../state/sessionContext';
+import { useSessionStore } from '../../state/useSessionStore';
 import SignInPageView from './view';
 import { toast } from 'react-toastify';
 import screenData from '../../shared/strings.json';
 
 
 export default function SignInPage() {
-  const { setActiveSession } = useContext(SessionContext);
+  const setSession = useSessionStore((s) => s.setSession);
   const { goToSlide } = useContext(SliderContext);
 
   const onSubmit = async (data: Form) => {
@@ -19,7 +19,7 @@ export default function SignInPage() {
         'token',
         JSON.stringify(accessToken?.data.session.refresh_token),
       );
-      setActiveSession(accessToken.data.session);
+      setSession(accessToken.data.session);
     } else {
       toast.error(screenData.SignInPage.signInError);
       return;
