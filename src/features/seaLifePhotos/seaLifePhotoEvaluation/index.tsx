@@ -1,10 +1,9 @@
-import { useContext, useEffect } from "react";
-import { SelectedSeaLifeContext } from "../../../state/seaLifeEvals/selectedSeaLifePhotoContext";
-import { deletePhotoWait, getAllPhotoWaits } from "../../../api/supabase/photoWaitSupabaseCalls";
+import { useEffect } from "react";
+import { useSeaLifePhotosStore } from "../store";
+import { deletePhotoWait } from "../../../api/supabase/photoWaitSupabaseCalls";
 import { insertHeatPoint } from "../../../api/supabase/heatPointSupabaseCalls";
 import readableDate from "../../../shared/helpers/readableDate";
 import { insertphoto } from "../../../api/supabase/photoSupabaseCalls";
-import { SeaLifePhotosContext } from "../../../state/seaLifeEvals/seaLifePhotosContext";
 import revertedDate from "../../../shared/helpers/revertedDate";
 import { removePhoto } from "../../../api/r2/cloudflareAWSCalls";
 import { updateDiveSite } from "../../../api/supabase/diveSiteSupabaseCalls";
@@ -12,8 +11,10 @@ import SeaLifePhotoEvalView from "./view";
 import { Form } from "./form";
 
 export default function SeaLifePhotoEval() {
-    const { selectedSeaLife, setSelectedSeaLife } = useContext(SelectedSeaLifeContext)
-    const { setPhotoRecords } = useContext(SeaLifePhotosContext)
+    const selectedSeaLife = useSeaLifePhotosStore((s) => s.selected);
+    const select = useSeaLifePhotosStore((s) => s.select);
+    // `reload`, not `load`: the read after a write sets the list with no check, as before the store.
+    const reload = useSeaLifePhotosStore((s) => s.reload);
 
     const validatePhoto = async (id: number | undefined, formData: Form) => {
 
@@ -42,9 +43,8 @@ export default function SeaLifePhotoEval() {
             }, Number(monthID));
 
             await deletePhotoWait(id);
-            const photosToVett = await getAllPhotoWaits();
-            setPhotoRecords(photosToVett);
-            setSelectedSeaLife(null)
+            await reload();
+            select(null)
         }
     }
 
@@ -52,9 +52,8 @@ export default function SeaLifePhotoEval() {
         if (id) {
             await removePhoto({ filePath: selectedSeaLife?.label, fileName: selectedSeaLife?.photofile });
             await deletePhotoWait(id);
-            const photosToVett = await getAllPhotoWaits();
-            setPhotoRecords(photosToVett);
-            setSelectedSeaLife(null)
+            await reload();
+            select(null)
         }
     }
 
@@ -62,17 +61,16 @@ export default function SeaLifePhotoEval() {
         if (id) {
             await updateDiveSite(formData.latitude,formData.longitude, selectedSeaLife?.photofile)
             await deletePhotoWait(id);
-            const photosToVett = await getAllPhotoWaits();
-            setPhotoRecords(photosToVett);
-            setSelectedSeaLife(null)
+            await reload();
+            select(null)
         }
     };
 
     useEffect(() => {
         return () => {
-            setSelectedSeaLife(null);
+            select(null);
         }
-    }, [setSelectedSeaLife]);
+    }, [select]);
 
     return (
         <SeaLifePhotoEvalView

@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { SelectedSeaLifeContext } from "../../../state/seaLifeEvals/selectedSeaLifePhotoContext";
+import { useSeaLifePhotosStore } from "../../seaLifePhotos/store";
 import style from './styles.module.scss';
 import { SelectedPendingDiveSiteContext } from "../../../state/diveSiteEvals/selectedDiveSiteContext";
 import { SelectedPartnerRequestContext } from '../../../state/partnerRequestEvals/selectedPartnerRequestContext';
@@ -13,7 +13,7 @@ type ReviewPhotoListProps = {
   };
 
 export default function ReviewPhotoListView(props: ReviewPhotoListProps) {
-    const { setSelectedSeaLife } = useContext(SelectedSeaLifeContext)
+    const setSelectedSeaLife = useSeaLifePhotosStore((s) => s.select);
     const { setSelectedPendingDiveSite } = useContext(SelectedPendingDiveSiteContext)
     const { setSelectedPartnerRequest } = useContext(SelectedPartnerRequestContext)
     const { setSelectedTripRequest } = useContext(SelectedTripRequestContext);
