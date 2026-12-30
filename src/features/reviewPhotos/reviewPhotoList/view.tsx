@@ -1,11 +1,10 @@
-import { useContext } from "react";
 import { useSeaLifePhotosStore } from "../../seaLifePhotos/store";
 import style from './styles.module.scss';
 import { useDiveSitesOldStore } from "../../diveSites/storeOld";
 import { usePartnerRequestsStore } from '../../partnerRequests/store';
 import { useTripRequestsStore } from "../../tripRequests/store";
 import { ReviewPhotoWithInfo } from "../../../shared/entities/reviewPhotoWithInfo";
-import { SelectedPendingReviewPhotoContext } from "../../../state/reviewPhotoEvals/selectedReviewPhotoContext";
+import { useReviewPhotosStore } from "../store";
 import { cloudflareBucketUrl } from "../../../api/r2/globalVariables";
 
 type ReviewPhotoListProps = {
@@ -17,7 +16,7 @@ export default function ReviewPhotoListView(props: ReviewPhotoListProps) {
     const setSelectedPendingDiveSite = useDiveSitesOldStore((s) => s.select);
     const setSelectedPartnerRequest = usePartnerRequestsStore((s) => s.select);
     const setSelectedTripRequest = useTripRequestsStore((s) => s.select);
-    const { setSelectedReviewPhoto } = useContext(SelectedPendingReviewPhotoContext);
+    const setSelectedReviewPhoto = useReviewPhotosStore((s) => s.select);
     
        
     const setupReviewPhoto = (record: ReviewPhotoWithInfo) => {

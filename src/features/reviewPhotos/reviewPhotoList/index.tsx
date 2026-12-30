@@ -1,25 +1,14 @@
-import { useContext, useEffect } from "react";
+import { useEffect } from "react";
 import ReveiwPhotoListView from "./view";
-import { getAllReviewPhotosWithReviewInfo } from "../../../api/supabase/diveSiteReviewSupabaseCalls";
-import { PendingReviewPhotosContext } from "../../../state/reviewPhotoEvals/reviewPhotoContext";
+import { useReviewPhotosStore } from "../store";
 
 export default function ReviewPhotoList() {
-    const {pendingReviewPhotos, setPendingReviewPhotos} = useContext(PendingReviewPhotosContext)
+    const pendingReviewPhotos = useReviewPhotosStore((s) => s.items);
+    const load = useReviewPhotosStore((s) => s.load);
     
     useEffect(() => {
-      getReviewPhotos()
-    },[])
-
-    const getReviewPhotos = async () => {
-        try {
-          const records = await getAllReviewPhotosWithReviewInfo();
-          if (records) {
-            setPendingReviewPhotos(records);
-          }
-        } catch (e) {
-          console.log({ title: 'Error', message: (e as Error).message });
-        }
-      };
+        load();
+    }, [load]);
 
       console.log('pendingReviewPhotos', pendingReviewPhotos)
     
