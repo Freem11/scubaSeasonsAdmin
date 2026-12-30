@@ -1,12 +1,9 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
-import { SessionContext } from '../state/sessionContext';
+import { useSessionStore } from '../state/useSessionStore';
 import './App.css'
 import { supabase } from '../api/supabase/supabase';
 import { sessionCheck, sessionRefresh } from '../api/supabase/authenticateSupabaseCalls';
-import { ActiveSession } from '../shared/entities/session';
 import LoadingScreen from './LoadingScreen';
-import { UserProfileContext } from '../state/userProfileContext';
-import { ActiveProfile } from '../shared/entities/profile';
 import AuthenticationPage from '../authentication';
 import LayoutMainView from './layout';
 import { SelectedSeaLifeContext } from '../state/seaLifeEvals/selectedSeaLifePhotoContext';
@@ -34,8 +31,7 @@ import { SelectedDiveSiteWithHeadersContext } from '../state/diveSitesWithHeader
 
 function App() {
   const [appIsReady, setAppIsReady] = useState(false);
-  const [activeSession, setActiveSession] = useState<ActiveSession | null>(null);
-  const [profile, setProfile] = useState<ActiveProfile | null>(null);
+  const session = useSessionStore((s) => s.session);
   const [selectedSeaLife, setSelectedSeaLife] = useState<SeaLifePhoto | null>(null)
   const [selectedReviewPhoto, setSelectedReviewPhoto] = useState<ReviewPhotoWithInfo | null>(null)
   const [selectedTripRequest, setSelectedTripRequest] = useState<TripRequest | null>(null)
@@ -54,7 +50,7 @@ function App() {
     async function getUserData() {
       await supabase.auth.getSession().then((value) => {
         localStorage.setItem('tokenAdmin', JSON.stringify(value.data.session));
-        setActiveSession(value.data.session);
+        useSessionStore.getState().setSession(value.data.session);
       });
     }
     getUserData();
@@ -71,7 +67,7 @@ function App() {
               value.session.refresh_token,
             );
             if(newSession){
-              setActiveSession(newSession.session);
+              useSessionStore.getState().setSession(newSession.session);
             }
 
           }
@@ -95,8 +91,6 @@ function App() {
   }
   
   return (
-    <SessionContext.Provider value={{ activeSession, setActiveSession }}>
-      <UserProfileContext.Provider value={{ profile, setProfile }}>
         <SitesArrayContext.Provider value={{ sitesArray, setSitesArray }}>
           <ShopsArrayContext.Provider value={{ shopsArray, setShopsArray }}>
             <DiveSitesWithHeadersContext.Provider value={{ diveSitesWithHeaders, setDiveSitesWithHeaders }}>
@@ -111,7 +105,7 @@ function App() {
                     <SeaLifeHeadersContext.Provider value={{ headerlessSpecies, setHeaderlessSpecies}}>
                     <MapContextProvider>
                      {/* { !activeSession ? <AuthenticationPage /> : <AdminPage />} */}
-                     { !activeSession ? <AuthenticationPage /> : <LayoutMainView />}
+                     { !session ? <AuthenticationPage /> : <LayoutMainView />}
                      <ToastContainer />
                    </MapContextProvider>
                    </SeaLifeHeadersContext.Provider>
@@ -126,8 +120,6 @@ function App() {
            </DiveSitesWithHeadersContext.Provider>
          </ShopsArrayContext.Provider>
        </SitesArrayContext.Provider>
-      </UserProfileContext.Provider>
-    </SessionContext.Provider>
   )
 }
 
