@@ -1,14 +1,15 @@
 import style from './styles.module.scss';
 import { TripRequest } from "../../../shared/entities/tripRequest";
-import { SelectedTripRequestContext } from "../../../state/tripRequestEvals/selectedTripRequestContext";
-import { useContext, useEffect } from 'react';
+import { useTripRequestsStore } from "../store";
+import { useEffect } from 'react';
 
 type TripRequestListProps = {
     pendingTripRequestList: TripRequest[] | null
   };
 
 export default function TripRequestListView(props: TripRequestListProps) {
-    const { selectedTripRequest, setSelectedTripRequest } = useContext(SelectedTripRequestContext);
+    const selectedTripRequest = useTripRequestsStore((s) => s.selected);
+    const setSelectedTripRequest = useTripRequestsStore((s) => s.select);
 
     const setupTripRequest = (record: TripRequest) => {
         setSelectedTripRequest(record)
