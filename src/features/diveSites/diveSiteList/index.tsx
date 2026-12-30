@@ -1,25 +1,14 @@
-import { useContext, useEffect } from "react";
-import { getAllDiveSiteWaits } from "../../../api/supabase/diveSiteWaitSupabaseCalls";
+import { useEffect } from "react";
 import DiveSiteListView from "./view";
-import { PendingDiveSitesContext } from "../../../state/diveSiteEvals/diveSitesContext";
+import { useDiveSitesOldStore } from "../storeOld";
 
 export default function DiveSiteList() {
-    const { pendingDiveSites, setPendingDiveSites } = useContext(PendingDiveSitesContext)
+    const pendingDiveSites = useDiveSitesOldStore((s) => s.items);
+    const load = useDiveSitesOldStore((s) => s.load);
 
     useEffect(() => {
-        getSeaLifePhotos()
-    },[])
-
-    const getSeaLifePhotos = async () => {
-        try {
-          const records = await getAllDiveSiteWaits();
-          if (records) {
-            setPendingDiveSites(records);
-          }
-        } catch (e) {
-          console.log({ title: 'Error', message: (e as Error).message });
-        }
-      };
+        load();
+    }, [load]);
     
 return (
     <DiveSiteListView pendingDiveSitesList={pendingDiveSites}/>

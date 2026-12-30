@@ -1,6 +1,6 @@
 import {useCallback, useContext, useEffect} from "react";
 
-import { SelectedPendingDiveSiteContext } from "../../../state/diveSiteEvals/selectedDiveSiteContext"
+import { useDiveSitesOldStore } from "../storeOld";
 import { SitesArrayContext } from "../../../state/sitesArrayContext";
 import { ShopsArrayContext } from '../../../state/shopsArrayContext';
 import { MapContext } from "../../../shared/ui/googleMap/mapContext";
@@ -13,7 +13,8 @@ type DiveSiteListProps = {
 
 export default function DiveSiteListView(props: DiveSiteListProps) {
     const { setInitialPoint, mapRef } = useContext(MapContext);
-    const { selectedPendingDiveSite, setSelectedPendingDiveSite } = useContext(SelectedPendingDiveSiteContext)
+    const selectedPendingDiveSite = useDiveSitesOldStore((s) => s.selected);
+    const setSelectedPendingDiveSite = useDiveSitesOldStore((s) => s.select);
     const { sitesArray, setSitesArray } = useContext(SitesArrayContext);
     const { setShopsArray } = useContext(ShopsArrayContext);
 

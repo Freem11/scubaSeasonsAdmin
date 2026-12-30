@@ -1,40 +1,39 @@
-import { useContext, useEffect } from "react";
+import { useEffect } from "react";
 
-import { deleteDiveSiteWait, getAllDiveSiteWaits, grabDiveSiteWaitById } from "../../../api/supabase/diveSiteWaitSupabaseCalls";
-import { SelectedPendingDiveSiteContext } from "../../../state/diveSiteEvals/selectedDiveSiteContext";
+import { deleteDiveSiteWait, grabDiveSiteWaitById } from "../../../api/supabase/diveSiteWaitSupabaseCalls";
+import { useDiveSitesOldStore } from "../storeOld";
 import { insertDiveSite } from "../../../api/supabase/diveSiteSupabaseCalls";
-import { PendingDiveSitesContext } from "../../../state/diveSiteEvals/diveSitesContext";
 import DiveSiteEvalView from "./view";
 
 export default function DiveSiteEval() {
-    const { selectedPendingDiveSite, setSelectedPendingDiveSite } = useContext(SelectedPendingDiveSiteContext)
-    const { setPendingDiveSites } = useContext(PendingDiveSitesContext)
+    const selectedPendingDiveSite = useDiveSitesOldStore((s) => s.selected);
+    const select = useDiveSitesOldStore((s) => s.select);
+    // `reload`, not `load`: the read after a write sets the list with no check, as before the store.
+    const reload = useDiveSitesOldStore((s) => s.reload);
 
     const validateDiveSite = async (id: number| undefined) => {
         if (id) {
             const diveSiteById = await grabDiveSiteWaitById(id);
             await insertDiveSite(diveSiteById && diveSiteById[0])
             await deleteDiveSiteWait(id)
-            setSelectedPendingDiveSite(null)
-            const diveSitesToVett = await getAllDiveSiteWaits();
-            setPendingDiveSites(diveSitesToVett);
+            select(null)
+            await reload();
         }
     };
 
     const rejectDiveSite = async(id: number| undefined) => {
         if (id) {
             await deleteDiveSiteWait(id);
-            setSelectedPendingDiveSite(null)
-            const diveSitesToVett = await getAllDiveSiteWaits();
-            setPendingDiveSites(diveSitesToVett);
+            select(null)
+            await reload();
         }
     };
 
     useEffect(() => {
         return () => {
-            setSelectedPendingDiveSite(null);
+            select(null);
         }
-    }, [setSelectedPendingDiveSite]);
+    }, [select]);
   
     return (
         <DiveSiteEvalView
