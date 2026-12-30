@@ -3,7 +3,7 @@ import { useCallback, useContext, useEffect } from 'react';
 import style from './styles.module.scss';
 import { PartnerRequest } from '../../../shared/entities/partnerRequest';
 import { MapContext } from '../../../shared/ui/googleMap/mapContext';
-import { SelectedPartnerRequestContext } from '../../../state/partnerRequestEvals/selectedPartnerRequestContext';
+import { usePartnerRequestsStore } from '../store';
 import { ShopsArrayContext } from '../../../state/shopsArrayContext';
 import { SitesArrayContext } from '../../../state/sitesArrayContext';
 
@@ -14,7 +14,8 @@ type PartnerRequestListProps = {
 
 export default function PartnerRequestListView(props: PartnerRequestListProps) {
     const { setInitialPoint, mapRef } = useContext(MapContext);
-    const { selectedPartnerRequest, setSelectedPartnerRequest } = useContext(SelectedPartnerRequestContext)
+    const selectedPartnerRequest = usePartnerRequestsStore((s) => s.selected);
+    const setSelectedPartnerRequest = usePartnerRequestsStore((s) => s.select);
     const { setShopsArray } = useContext(ShopsArrayContext);
     const { setSitesArray } = useContext(SitesArrayContext);
 

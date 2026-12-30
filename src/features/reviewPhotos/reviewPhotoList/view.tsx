@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { useSeaLifePhotosStore } from "../../seaLifePhotos/store";
 import style from './styles.module.scss';
 import { useDiveSitesOldStore } from "../../diveSites/storeOld";
-import { SelectedPartnerRequestContext } from '../../../state/partnerRequestEvals/selectedPartnerRequestContext';
+import { usePartnerRequestsStore } from '../../partnerRequests/store';
 import { SelectedTripRequestContext } from "../../../state/tripRequestEvals/selectedTripRequestContext";
 import { ReviewPhotoWithInfo } from "../../../shared/entities/reviewPhotoWithInfo";
 import { SelectedPendingReviewPhotoContext } from "../../../state/reviewPhotoEvals/selectedReviewPhotoContext";
@@ -15,7 +15,7 @@ type ReviewPhotoListProps = {
 export default function ReviewPhotoListView(props: ReviewPhotoListProps) {
     const setSelectedSeaLife = useSeaLifePhotosStore((s) => s.select);
     const setSelectedPendingDiveSite = useDiveSitesOldStore((s) => s.select);
-    const { setSelectedPartnerRequest } = useContext(SelectedPartnerRequestContext)
+    const setSelectedPartnerRequest = usePartnerRequestsStore((s) => s.select);
     const { setSelectedTripRequest } = useContext(SelectedTripRequestContext);
     const { setSelectedReviewPhoto } = useContext(SelectedPendingReviewPhotoContext);
     
