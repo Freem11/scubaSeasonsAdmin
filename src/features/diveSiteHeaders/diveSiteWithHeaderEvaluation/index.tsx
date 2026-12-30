@@ -1,12 +1,12 @@
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import DiveSitesWithHeadersView from "./view";
-import { SelectedDiveSiteWithHeadersContext } from "../../../state/diveSitesWithHeaders/selectedDiveSiteWithHeadersContext";
+import { useDiveSiteHeadersStore } from "../store";
 import { getDiveSitesHeadersBySiteId, getExistingHeader } from "../../../api/supabase/diveSiteHeadersSupabaseCalls";
 import { DiveSiteWithHeader } from "../../../shared/entities/diveSiteWithHeader";
 
 export default function DiveSiteWithHeaders() {
-    const { selectedDiveSiteWithHeaders } = useContext(SelectedDiveSiteWithHeadersContext)
+    const selectedDiveSiteWithHeaders = useDiveSiteHeadersStore((s) => s.selected);
     const [currentPhoto, setCurrentPhoto] = useState<DiveSiteWithHeader | null>(null);
      const [headers, setheaders] = useState<DiveSiteWithHeader[]| null>(null);
 
