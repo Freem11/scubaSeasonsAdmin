@@ -26,7 +26,6 @@ export default function TripRequestEval() {
         }
 
         await updateItinerary({
-            id: formData.id || id,
             startDate: formData.startDate,
             endDate: formData.endDate,
             tripName: formData.tripName,
