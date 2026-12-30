@@ -41,7 +41,6 @@ export const updateItinerary = async (itinerary: ItineraryChange) => {
     .from("itineraries")
     .update([
       {
-        id: itinerary.id,
         deleted_at:null,
         tripName: itinerary.tripName,
         BookingPage: itinerary.BookingPage,
