@@ -1,5 +1,5 @@
-import { useCallback, useContext, useEffect } from "react";
-import { SelectedSeaLifeContext } from "../../../state/seaLifeEvals/selectedSeaLifePhotoContext";
+import { useCallback, useEffect } from "react";
+import { useSeaLifePhotosStore } from "../store";
 import { SeaLifePhoto } from "../../../shared/entities/seaLifePhoto";
 import style from './styles.module.scss';
 
@@ -8,7 +8,8 @@ type SeaLifePhotoListProps = {
   };
 
 export default function SeaLifePhotoListView(props: SeaLifePhotoListProps) {
-    const { selectedSeaLife, setSelectedSeaLife } = useContext(SelectedSeaLifeContext)
+    const selectedSeaLife = useSeaLifePhotosStore((s) => s.selected);
+    const setSelectedSeaLife = useSeaLifePhotosStore((s) => s.select);
 
     const setupSeaLife = useCallback((record: SeaLifePhoto) => {
         setSelectedSeaLife(record)
