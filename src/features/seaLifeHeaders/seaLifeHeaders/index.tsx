@@ -1,12 +1,13 @@
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { getSingleSpecies, getSpeciesPhotos } from "../../../api/supabase/speciesSupabaseCalls";
-import { SpeciesContext } from "../../../state/seaLifeHeaders/speciesContext";
+import { useSeaLifeHeadersStore } from "../store";
 import SpeceisHeaderSelectionView from "./view";
 import { SpeciesWithImage } from "../../../shared/entities/species";
 import { Photo } from "../../../shared/entities/photo";
 
 export default function SeaLifeHeadersEval( ) {
-    const { species } = useContext(SpeciesContext)
+    // The store holds the selected species row. This component reads its name only: a string, as before the store.
+    const species = useSeaLifeHeadersStore((s) => s.selected?.name ?? null);
     const [currentPhoto, setCurrentPhoto] = useState<SpeciesWithImage[]| null>(null);
     const [photoList, setPhotoList] = useState<Photo[] | null>(null);
 
