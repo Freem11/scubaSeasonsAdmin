@@ -5,7 +5,7 @@ import { ShopsArrayContext } from '../../../state/shopsArrayContext';
 import { MapContext } from "../../../shared/ui/googleMap/mapContext";
 import { DiveSite } from "../../../shared/entities/diveSite";
 import style from './styles.module.scss';
-import { SelectedUnverifiedDiveSiteContext } from "../../../state/unverifieddiveSiteEvals/selectedDiveSiteContext";
+import { useDiveSitesStore } from "../store";
 
 type UnverifiedDiveSiteListProps = {
     unverifiedDiveSitesList: DiveSite[] | null
@@ -13,7 +13,8 @@ type UnverifiedDiveSiteListProps = {
 
 export default function UnverifiedDiveSiteListView(props: UnverifiedDiveSiteListProps) {
     const { setInitialPoint, mapRef } = useContext(MapContext);
-    const { selectedUnverifiedDiveSite, setSelectedUnverifiedDiveSite } = useContext(SelectedUnverifiedDiveSiteContext)
+    const selectedUnverifiedDiveSite = useDiveSitesStore((s) => s.selected);
+    const setSelectedUnverifiedDiveSite = useDiveSitesStore((s) => s.select);
     const { sitesArray, setSitesArray } = useContext(SitesArrayContext);
     const { setShopsArray } = useContext(ShopsArrayContext);
 

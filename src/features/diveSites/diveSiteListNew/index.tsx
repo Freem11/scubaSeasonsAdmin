@@ -1,26 +1,15 @@
-import { useContext, useEffect } from "react";
+import { useEffect } from "react";
 
-import { getUnverifiedDiveSites } from "../../../api/supabase/diveSiteSupabaseCalls";
 import UnverifiedDiveSiteListView from "./view";
-import { UnverifiedDiveSitesContext } from "../../../state/unverifieddiveSiteEvals/diveSitesContext";
+import { useDiveSitesStore } from "../store";
 
 export default function UnverfiedDiveSiteList() {
-    const { unverifiedDiveSites, setUnverifiedDiveSites} = useContext(UnverifiedDiveSitesContext)
+    const unverifiedDiveSites = useDiveSitesStore((s) => s.items);
+    const load = useDiveSitesStore((s) => s.load);
 
     useEffect(() => {
-        getSeaLifePhotos()
-    },[])
-
-    const getSeaLifePhotos = async () => {
-        try {
-          const records = await getUnverifiedDiveSites();
-          if (records) {
-            setUnverifiedDiveSites(records);
-          }
-        } catch (e) {
-          console.log({ title: 'Error', message: (e as Error).message });
-        }
-      };
+        load();
+    }, [load]);
     
 return (
     <UnverifiedDiveSiteListView unverifiedDiveSitesList={unverifiedDiveSites}/>
