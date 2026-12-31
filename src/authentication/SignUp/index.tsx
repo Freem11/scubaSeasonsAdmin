@@ -23,10 +23,6 @@ export default function SignUpPage() {
 
     if (session !== null) {
       await createProfile({ id: session.user.id, email: data.email });
-      await localStorage.setItem(
-        'token',
-        JSON.stringify(session.refresh_token),
-      );
       setSession(session);
     } else {
       toast.error(screenData.SignUpPage.signUpError);

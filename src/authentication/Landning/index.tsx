@@ -25,7 +25,6 @@ export default function LandingPage() {
 
   async function handleSupabaseSetup(sessionToken: SessionPayload, setSession: (session: ActiveSession | null) => void) {
     if (sessionToken) {
-      await localStorage.setItem('token', JSON.stringify(sessionToken));
       if (sessionToken.session) {
         setSession(sessionToken.session);
       } else {
