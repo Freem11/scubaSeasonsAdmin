@@ -58,11 +58,14 @@ export default function SideMenu(props: SideMenuProps) {
           </ul>
         </nav>
 
-        <div className="ss-side_foot">
-          <div className="ss-side_foot-label">{screenData.AdminLayout.signedInAs}</div>
-          {/* `ss-session-email` is a stable class: a tool that takes a screenshot hides this element. */}
-          <div className="ss-session-email">{email}</div>
-        </div>
+        {/* A session with no address: the foot does not show. */}
+        {email && (
+          <div className="ss-side_foot">
+            <div className="ss-side_foot-label">{screenData.AdminLayout.signedInAs}</div>
+            {/* `ss-session-email` is a stable class: a tool that takes a screenshot hides this element. */}
+            <div className="ss-session-email">{email}</div>
+          </div>
+        )}
       </div>
     </aside>
   );
