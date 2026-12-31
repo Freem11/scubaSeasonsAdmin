@@ -15,10 +15,6 @@ export default function SignInPage() {
   const onSubmit = async (data: Form) => {
     const accessToken = await signInStandard(data);
     if (accessToken && accessToken?.data?.session !== null) {
-      localStorage.setItem(
-        'token',
-        JSON.stringify(accessToken?.data.session.refresh_token),
-      );
       setSession(accessToken.data.session);
     } else {
       toast.error(screenData.SignInPage.signInError);
