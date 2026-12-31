@@ -20,7 +20,7 @@ import { SelectedTripRequestContext } from '../../state/tripRequestEvals/selecte
 // Sea Life Headers
 import { useSeaLifeHeadersStore } from '../../features/seaLifeHeaders/store';
 // Dive Site Headers
-import { SelectedDiveSiteWithHeadersContext } from '../../state/diveSitesWithHeaders/selectedDiveSiteWithHeadersContext';
+import { useDiveSiteHeadersStore } from '../../features/diveSiteHeaders/store';
 
 // What the shell knows about each queue. THIS FILE IS THE ONE PLACE where a queue tells the shell about its list and its record.
 // The shell (view.tsx, SideMenu.tsx) reads the entries. It does not import a feature store or a feature context.
@@ -104,7 +104,6 @@ export function useQueueEntries(): QueueEntries {
   const tripRequests = useContext(SelectedTripRequestContext);
   // Sea Life Headers
   // Dive Site Headers
-  const diveSiteHeaders = useContext(SelectedDiveSiteWithHeadersContext);
 
   // ONE LINE FOR EACH QUEUE, below the name of the queue. When a feature moves its list to a store of `createListStore`,
   // replace its line with `useStoreEntry(<the store of the feature>)`. The count then shows in the side menu.
@@ -127,6 +126,6 @@ export function useQueueEntries(): QueueEntries {
     // Sea Life Headers
     't-8': useStoreEntry(useSeaLifeHeadersStore),
     // Dive Site Headers
-    't-9': contextEntry(diveSiteHeaders.selectedDiveSiteWithHeaders, diveSiteHeaders.setSelectedDiveSiteWithHeaders),
+    't-9': useStoreEntry(useDiveSiteHeadersStore),
   };
 }
