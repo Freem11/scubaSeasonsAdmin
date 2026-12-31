@@ -1,24 +1,14 @@
-import { useContext, useEffect } from "react";
-import { getSpecies } from "../../../api/supabase/speciesSupabaseCalls";
-import { SeaLifeHeadersContext } from "../../../state/seaLifeHeaders/seaLifeHeaderContext";
+import { useEffect } from "react";
+import { useSeaLifeHeadersStore } from "../store";
 import SeaLifeHeadersView from "./view";
 
 export default function SeaLifeHeadersList() {
-    const { headerlessSpecies, setHeaderlessSpecies} = useContext(SeaLifeHeadersContext)
-
-    
+    const headerlessSpecies = useSeaLifeHeadersStore((s) => s.items);
+    const load = useSeaLifeHeadersStore((s) => s.load);
 
     useEffect(() => {
-    getSpeciesPhotos()
-    },[])
-
-    const getSpeciesPhotos = async() => {
-        const species = await getSpecies()
-        if(species){
-            setHeaderlessSpecies(species)
-        }
-     
-     };
+        load();
+    }, [load]);
 
     return (
         <SeaLifeHeadersView headerlessSpecies={headerlessSpecies} />
