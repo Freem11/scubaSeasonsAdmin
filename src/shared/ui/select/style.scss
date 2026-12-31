@@ -19,6 +19,9 @@
   --ssrc-select-trigger-text-color: rgba(0, 0, 0, 0.2);
   --ssrc-select-create-button-text-color: black;
   --ssrc-select-max-menu-height: 13em;
+  --ssrc-select-arrow-color: rgba(0, 0, 0, 0.6);
+  --ssrc-select-dropdown-bg: white;
+  --ssrc-select-error-border-color: red;
 }
 
 // ssrc: scuba seasons reusable component
@@ -78,7 +81,7 @@
 
   /* State: error */
   &[aria-invalid="true"] {
-    border-color: red;
+    border-color: var(--ssrc-select-error-border-color);
   }
 
   /* State: expanded */
@@ -129,7 +132,7 @@
   }
 
   .ssrc-select_arrow {
-    color: rgba(0, 0, 0, 0.6);
+    color: var(--ssrc-select-arrow-color);
     display: flex;
     justify-content: center;
     pointer-events: none;
@@ -180,7 +183,7 @@
 }
 
 .ssrc-select_dropdown {
-  background: white;
+  background: var(--ssrc-select-dropdown-bg);
   left: 0;
   position: absolute;
   top: 0;
@@ -289,5 +292,47 @@
 
   &::after {
     content: '”';
+  }
+}
+// ---------- The rooms of the admin tool (src/styles/tokens.scss)
+// The keyboard focus shows as a ring on the whole control, in each tab of the shell.
+.ss-shell .ssrc-select:focus-within {
+  outline: 2px solid var(--ss-ring);
+  outline-offset: 2px;
+}
+
+// In a view that uses the tokens (a root class `ss-list`, `ss-eval` or `ss-tool`), the control takes its colours from the room.
+// Only the values of the variables change. The structure of the control does not change.
+.ss-list,
+.ss-eval,
+.ss-tool {
+  --ssrc-select-border-color: var(--ss-line);
+  --ssrc-select-text-color: var(--ss-fg);
+  --ssrc-select-option-bg-disabled: transparent;
+  --ssrc-select-option-bg-hover: var(--ss-wash-sel);
+  --ssrc-select-option-bg-selected: transparent;
+  --ssrc-select-option-text-disabled: var(--ss-muted);
+  --ssrc-select-option-text-selected: var(--ss-fg);
+  --ssrc-select-selected-bg: var(--ss-pill);
+  --ssrc-select-trigger-border-focus: var(--ss-ring);
+  --ssrc-select-trigger-border-hover: var(--ss-ring);
+  --ssrc-select-trigger-border: var(--ss-line);
+  --ssrc-select-trigger-text-color: var(--ss-fg);
+  --ssrc-select-create-button-text-color: var(--ss-structure);
+  --ssrc-select-arrow-color: var(--ss-muted);
+  --ssrc-select-dropdown-bg: var(--ss-surface);
+  --ssrc-select-error-border-color: var(--ss-danger-text);
+
+  .ssrc-select input {
+    color: var(--ss-fg);
+  }
+
+  // The tick of a selected option takes the text colour, so it shows in the two rooms.
+  .ssrc-select [role='option'][aria-selected='true']::before {
+    background: currentColor;
+    -webkit-mask: var(--ssrc-select-option-bg-checkbox);
+    mask: var(--ssrc-select-option-bg-checkbox);
+    -webkit-mask-size: contain;
+    mask-size: contain;
   }
 }
