@@ -1,27 +1,30 @@
-@import "../../../styles/variables.scss";
+// The record of the Dive Sites queue. The colours, the card and the fields come from the shared classes
+// (src/styles/shared.scss): ss-eval, ss-eval--split, ss-eval_part, ss-surface, ss-card, ss-field, ss-label, ss-value, ss-actions.
+// This module holds only the layout that this form needs.
 
-.textInputTitle {
-    text-align: center;
-    background-color: transparent;
-    font-size: 24px;
-    color: darkgrey;
-    text-align: center;
-  }
-
-.textInput {
-  text-align: center;
-  background-color: transparent;
-  font-size: 16px;
-  color: darkgrey;
+// The map. A map needs a height. The frame is the frame of a photo (ss-media).
+.map {
+  box-sizing: border-box;
+  width: 100%;
+  height: 70vh;
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid var(--ss-line);
+  border-radius: 10px;
+  background-color: var(--ss-soft);
 }
 
+// The name of the dive site: the title of the record.
+.title {
+  font-size: 20px;
+  font-weight: 700;
+}
 
-
-.tagBox {
-    color: black;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    width: 50%;
+// Latitude and longitude, side by side. A line above them divides the card.
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ss-line);
 }

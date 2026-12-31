@@ -10,8 +10,7 @@ import { useSeaLifePhotosStore } from '../../features/seaLifePhotos/store';
 import { PendingDiveSitesContext } from '../../state/diveSiteEvals/diveSitesContext';
 import { SelectedPendingDiveSiteContext } from '../../state/diveSiteEvals/selectedDiveSiteContext';
 // Dive Sites
-import { UnverifiedDiveSitesContext } from '../../state/unverifieddiveSiteEvals/diveSitesContext';
-import { SelectedUnverifiedDiveSiteContext } from '../../state/unverifieddiveSiteEvals/selectedDiveSiteContext';
+import { useDiveSitesStore } from '../../features/diveSites/store';
 // Review Photos
 import { SelectedPendingReviewPhotoContext } from '../../state/reviewPhotoEvals/selectedReviewPhotoContext';
 // Partner Requests
@@ -95,8 +94,8 @@ export function useQueueEntries(): QueueEntries {
   const diveSitesOld = useContext(SelectedPendingDiveSiteContext);
   const diveSitesOldList = useContext(PendingDiveSitesContext);
   // Dive Sites
-  const diveSites = useContext(SelectedUnverifiedDiveSiteContext);
-  const diveSitesList = useContext(UnverifiedDiveSitesContext);
+  const diveSitesSelected = useDiveSitesStore((s) => s.selected);
+  const diveSitesItems = useDiveSitesStore((s) => s.items);
   // Review Photos
   const reviewPhotos = useContext(SelectedPendingReviewPhotoContext);
   // Partner Requests
@@ -116,7 +115,7 @@ export function useQueueEntries(): QueueEntries {
     // Dive Sites OLD
     't-2': useDiveSiteEntry(contextEntry(diveSitesOld.selectedPendingDiveSite, diveSitesOld.setSelectedPendingDiveSite), diveSitesOld.selectedPendingDiveSite, diveSitesOldList.pendingDiveSites),
     // Dive Sites
-    't-3': useDiveSiteEntry(contextEntry(diveSites.selectedUnverifiedDiveSite, diveSites.setSelectedUnverifiedDiveSite), diveSites.selectedUnverifiedDiveSite, diveSitesList.unverifiedDiveSites),
+    't-3': useDiveSiteEntry(useStoreEntry(useDiveSitesStore), diveSitesSelected, diveSitesItems),
     // Review Photos
     't-4': contextEntry(reviewPhotos.selectedReviewPhoto, reviewPhotos.setSelectedReviewPhoto),
     // Partner Requests
