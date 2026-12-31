@@ -1,5 +1,41 @@
 @import "../../../styles/variables.scss";
 
+// Header photo cards. The class names are the same as in the sea life headers view.
+// The cards go in a row and wrap. The padding keeps the outline of the selected
+// photo inside the card, because the column hides overflow.
+.cardMain {
+  display: inline-block;
+  vertical-align: top;
+  margin: 0 12px 12px 0;
+  padding: 4px;
+}
+
+.pic {
+  line-height: 0;
+}
+
+// All photos of this view have one size. The border is added around the photo.
+.pic img {
+  box-sizing: content-box;
+  display: block;
+  width: 200px;
+  height: 150px;
+  object-fit: cover;
+}
+
+.image {
+  border-radius: 5%;
+  border: 6px solid transparent;
+}
+
+// The selected photo has a thick ring in two tones (10px in total).
+// The ring is the signal, not the colour.
+.imageSelected {
+  border-radius: 5%;
+  border: 6px solid $secondaryYellow;
+  outline: 4px solid $themeBlack;
+}
+
 .textInputTitle {
     text-align: center;
     background-color: transparent;
