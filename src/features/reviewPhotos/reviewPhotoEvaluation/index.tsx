@@ -1,12 +1,11 @@
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { insertHeatPoint } from "../../../api/supabase/heatPointSupabaseCalls";
 import { insertphoto } from "../../../api/supabase/photoSupabaseCalls";
 import revertedDate from "../../../shared/helpers/revertedDate";
 import { removePhoto } from "../../../api/r2/cloudflareAWSCalls";
 import { getUnverifiedDiveSitesByID } from "../../../api/supabase/diveSiteSupabaseCalls";
-import { SelectedPendingReviewPhotoContext } from "../../../state/reviewPhotoEvals/selectedReviewPhotoContext";
-import { PendingReviewPhotosContext } from "../../../state/reviewPhotoEvals/reviewPhotoContext";
-import { deleteReviewPhoto, getAllReviewPhotosWithReviewInfo, updateDiveSitePhoto, updateWithDecision } from "../../../api/supabase/diveSiteReviewSupabaseCalls";
+import { useReviewPhotosStore } from "../store";
+import { deleteReviewPhoto, updateDiveSitePhoto, updateWithDecision } from "../../../api/supabase/diveSiteReviewSupabaseCalls";
 import ReviewPhotoEvalView from "./view";
 import { DiveSite } from "../../../shared/entities/diveSite";
 import { DynamicSelectOptionsAnimals } from "../../../shared/entities/DynamicSelectOptionsAnimals";
@@ -15,8 +14,10 @@ import { Option } from "../../../shared/ui/select";
 import { toast } from "react-toastify";
 
 export default function ReviewPhotoEval() {
-  const { selectedReviewPhoto, setSelectedReviewPhoto } = useContext(SelectedPendingReviewPhotoContext)
-  const { setPendingReviewPhotos } = useContext(PendingReviewPhotosContext)
+  const selectedReviewPhoto = useReviewPhotosStore((s) => s.selected);
+  const select = useReviewPhotosStore((s) => s.select);
+  // `reload`, not `load`: the read after a write sets the list with no check, as before the store.
+  const reload = useReviewPhotosStore((s) => s.reload);
     
   const [diveSite, setDiveSite] = useState<DiveSite | null>(null)
 
@@ -39,17 +40,15 @@ export default function ReviewPhotoEval() {
   const RejectPhoto = async (reviewPhotoId: number) => {
       await removePhoto({ fileName: selectedReviewPhoto?.photoPath });
       await deleteReviewPhoto(reviewPhotoId);
-      const photosToVett = await getAllReviewPhotosWithReviewInfo();
-      setPendingReviewPhotos(photosToVett);
-      setSelectedReviewPhoto(null)
+      await reload();
+      select(null)
   }
 
   const PromoteToHeader = async (reviewPhoto: ReviewPhotoWithInfo, divesite_id: number, photoPath: string) => {
       await updateDiveSitePhoto(divesite_id, photoPath, reviewPhoto.image_id)
       await updateWithDecision(reviewPhoto.id, "Header Photo")
-      const photosToVett = await getAllReviewPhotosWithReviewInfo();
-      setPendingReviewPhotos(photosToVett);
-      setSelectedReviewPhoto(null)
+      await reload();
+      select(null)
 };
 
 const PromoteToSighting = async (reviewPhoto: ReviewPhotoWithInfo, diveSiteInfo: DiveSite, animalLabel: Option | undefined) => {
@@ -93,9 +92,8 @@ const PromoteToSighting = async (reviewPhoto: ReviewPhotoWithInfo, diveSiteInfo:
       console.log("passing", reviewPhoto.id, "Sighting", reviewPhoto.classification)
   
       await updateWithDecision(reviewPhoto.id, "Sighting", reviewPhoto.classification)
-      const photosToVett = await getAllReviewPhotosWithReviewInfo();
-      setPendingReviewPhotos(photosToVett);
-      setSelectedReviewPhoto(null)
+      await reload();
+      select(null)
   }
 };
 
