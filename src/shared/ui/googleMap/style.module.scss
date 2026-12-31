@@ -11,8 +11,8 @@
   bottom: 15px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 85px;
+  // Two buttons of 44 px. The space between them is 13 px, as before (85 px - 2 x 36 px).
+  gap: 13px;
   pointer-events: none;
 }
 

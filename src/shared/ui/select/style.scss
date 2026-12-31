@@ -332,6 +332,17 @@
     min-height: 44px;
   }
 
+  // The button that removes a tag is 44 px by 44 px or more also. Its mark keeps its size.
+  // The tag is then 44 px high, so its text goes to the middle of the tag.
+  .ssrc-select_selected-tag {
+    align-items: center;
+
+    button {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+
   // The tick of a selected option takes the text colour, so it shows in the two rooms.
   .ssrc-select [role='option'][aria-selected='true']::before {
     background: currentColor;
