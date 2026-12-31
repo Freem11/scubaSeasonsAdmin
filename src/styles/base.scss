@@ -1,3 +1,7 @@
+// The tokens and the shared classes of the admin tool. A @use rule must be the first rule of the file.
+@use "./tokens";
+@use "./shared";
+
 @import "./variables.scss";
 
 // Spectre.css v#{$version} | MIT License | github.com/picturepan2/spectre

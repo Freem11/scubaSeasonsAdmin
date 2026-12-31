@@ -1,0 +1,121 @@
+// The colour tokens of the admin tool. base.scss loads this file one time, with @use.
+//
+// The tool has two rooms: the light room (the default) and the deep room.
+// The room is the attribute `data-ss-room` ("light" or "deep") on the <html> element.
+// index.html sets the attribute before the first paint. src/app/layout/useRoom.ts changes it.
+//
+// Rules:
+// - A style of the tool uses a token: `var(--ss-...)`. It does not use a colour value.
+// - A token has a value in each room. Add a new token to the two mixins.
+// - The names do not change between the rooms. Only the values change.
+
+@mixin room-light {
+  // Page and cards
+  --ss-ground: #E6F3F8;
+  --ss-surface: #fff;
+  --ss-fill: linear-gradient(180deg, #fff 0%, #f5fafd 50%, #e6f2f9 100%);
+  --ss-glow: inset 0 0 7px rgba(255, 255, 255, .95), 0 0 3px rgba(0, 150, 200, .5), 0 0 14px 1px rgba(62, 123, 255, .2), 0 0 38px 2px rgba(62, 123, 255, .1);
+  --ss-seam-core: transparent;
+  --ss-seam-edge: transparent;
+  --ss-lava: none;
+  --ss-soft: #DCEEF6;
+
+  // Text and lines
+  --ss-fg: #04202B;
+  --ss-muted: rgba(4, 32, 43, .78);
+  --ss-line: rgba(18, 85, 107, .3);
+  --ss-structure: #12556B;
+  --ss-lip: 0 1px .5px #fff;
+  --ss-glyph: none;
+
+  // Actions and states
+  --ss-act: #0F7F7A;
+  --ss-on-act: #fff;
+  --ss-ring: #0096C8;
+  --ss-pill: rgba(0, 150, 200, .2);
+  --ss-gold-wash: rgba(232, 176, 75, .26);
+  --ss-danger: #C0392B;
+  --ss-danger-text: #B23A2E;
+  --ss-danger-wash: rgba(192, 57, 43, .08);
+  --ss-wash: rgba(255, 255, 255, .5);
+  --ss-wash-strong: rgba(255, 255, 255, .82);
+  --ss-wash-sel: rgba(0, 150, 200, .1);
+
+  // The metal parts: side menu, header, rail
+  --ss-chrome-fg: #04202B;
+  --ss-chrome-line: rgba(18, 85, 107, .35);
+  --ss-foot: #EAF7F5;
+  --ss-side: linear-gradient(0deg, #102C6B 0, #12556B 70px, rgba(18, 85, 107, 0) 160px), linear-gradient(180deg, #f0f6f9 0%, #bccfd9 11%, #e3eef3 21%, #a3bccb 33%, #dfeaf0 43%, #9db8c9 55%, #cbdde6 70%, #a9c3d1 100%);
+  --ss-side-in: inset 1px 0 1px rgba(255, 255, 255, .35);
+  --ss-top: linear-gradient(180deg, #f0f6f9 0%, #cbdde6 28%, #deeaf0 48%, #bcd3e0 74%, #a8c5d6 100%);
+  --ss-top-in: inset 0 -2px 0 rgba(0, 150, 200, .55), inset 0 1px 0 rgba(255, 255, 255, .5);
+  --ss-rail: linear-gradient(90deg, #6f8fa3 0%, #f4fafd 30%, #c3d6e2 50%, #8fb0c6 72%, #4f7590 100%);
+  --ss-rail-in: inset 1px 0 0 rgba(255, 255, 255, .7), inset -1px 0 0 rgba(4, 32, 43, .35);
+}
+
+@mixin room-deep {
+  // Page and cards
+  --ss-ground: #04202B;
+  --ss-surface: #12556B;
+  --ss-fill: none;
+  --ss-glow: none;
+  --ss-seam-core: rgba(232, 176, 75, .55);
+  --ss-seam-edge: rgba(86, 196, 255, .6);
+  --ss-lava: linear-gradient(0deg, rgba(62, 123, 255, .28), rgba(86, 196, 255, .08) 55%, rgba(86, 196, 255, 0));
+  --ss-soft: rgba(4, 32, 43, .35);
+
+  // Text and lines
+  --ss-fg: #FDE9C8;
+  --ss-muted: rgba(253, 233, 200, .82);
+  --ss-line: rgba(191, 230, 255, .2);
+  --ss-structure: #BFE6FF;
+  --ss-lip: none;
+  --ss-glyph: 0 0 4px rgba(86, 196, 255, .75);
+
+  // Actions and states
+  --ss-act: #2DB19A;
+  --ss-on-act: #04202B;
+  --ss-ring: #56C4FF;
+  --ss-pill: rgba(86, 196, 255, .22);
+  --ss-gold-wash: rgba(232, 176, 75, .24);
+  --ss-danger: #C0392B;
+  --ss-danger-text: #F7BDB5;
+  --ss-danger-wash: rgba(192, 57, 43, .3);
+  --ss-wash: rgba(86, 196, 255, .1);
+  --ss-wash-strong: rgba(86, 196, 255, .22);
+  --ss-wash-sel: rgba(86, 196, 255, .18);
+
+  // The metal parts: side menu, header, rail
+  --ss-chrome-fg: #FDE9C8;
+  --ss-chrome-line: rgba(86, 196, 255, .3);
+  --ss-foot: #FDE9C8;
+  --ss-side: linear-gradient(180deg, rgba(16, 44, 107, 0) 0%, rgba(16, 44, 107, .6) 100%);
+  --ss-side-in: none;
+  --ss-top: linear-gradient(180deg, rgba(86, 196, 255, .08), rgba(86, 196, 255, 0));
+  --ss-top-in: inset 0 -1px 0 rgba(86, 196, 255, .4);
+  --ss-rail: linear-gradient(90deg, #06222e 0%, #5f9fb8 35%, #9fd4ea 50%, #2f6f8a 72%, #051a23 100%);
+  --ss-rail-in: inset 1px 0 0 rgba(191, 230, 255, .35), inset -1px 0 0 rgba(0, 0, 0, .5);
+}
+
+:root {
+  @include room-light;
+  --ss-font: Geist, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+
+:root[data-ss-room='deep'] {
+  @include room-deep;
+}
+
+// A region of the page is the list of a queue or the record of a queue (src/app/layout/view.tsx).
+// A region keeps the tokens of the light room in the two rooms, as a sheet of paper. A feature tab
+// that has its old styles (dark text, white cards) is then readable in the deep room also.
+// A region gets the tokens of the deep room only when its view has one of the root classes
+// `ss-list`, `ss-eval` or `ss-tool` (shared.scss). That class says: "this view uses the tokens".
+// A browser that does not know `:has()` ignores the second rule: each region then stays paper.
+.ss-region {
+  @include room-light;
+}
+
+:root[data-ss-room='deep'] .ss-region:has(.ss-list, .ss-eval, .ss-tool) {
+  @include room-deep;
+}

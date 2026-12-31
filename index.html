@@ -5,6 +5,19 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ScubaSEAsons admin</title>
+    <!-- The font of the admin tool. The page asks fonts.googleapis.com for it. A system font shows when the request fails. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      // The room of the admin tool: "light" or "deep". This line runs before the first paint, so the page does not flash.
+      // src/app/layout/useRoom.ts writes the key.
+      (function () {
+        var room = 'light';
+        try { if (localStorage.getItem('ssAdminRoom') === 'deep') room = 'deep'; } catch (e) { /* no storage: the light room */ }
+        document.documentElement.setAttribute('data-ss-room', room);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
