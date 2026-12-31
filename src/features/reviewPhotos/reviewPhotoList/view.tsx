@@ -3,7 +3,7 @@ import { useSeaLifePhotosStore } from "../../seaLifePhotos/store";
 import style from './styles.module.scss';
 import { useDiveSitesOldStore } from "../../diveSites/storeOld";
 import { usePartnerRequestsStore } from '../../partnerRequests/store';
-import { SelectedTripRequestContext } from "../../../state/tripRequestEvals/selectedTripRequestContext";
+import { useTripRequestsStore } from "../../tripRequests/store";
 import { ReviewPhotoWithInfo } from "../../../shared/entities/reviewPhotoWithInfo";
 import { SelectedPendingReviewPhotoContext } from "../../../state/reviewPhotoEvals/selectedReviewPhotoContext";
 import { cloudflareBucketUrl } from "../../../api/r2/globalVariables";
@@ -16,7 +16,7 @@ export default function ReviewPhotoListView(props: ReviewPhotoListProps) {
     const setSelectedSeaLife = useSeaLifePhotosStore((s) => s.select);
     const setSelectedPendingDiveSite = useDiveSitesOldStore((s) => s.select);
     const setSelectedPartnerRequest = usePartnerRequestsStore((s) => s.select);
-    const { setSelectedTripRequest } = useContext(SelectedTripRequestContext);
+    const setSelectedTripRequest = useTripRequestsStore((s) => s.select);
     const { setSelectedReviewPhoto } = useContext(SelectedPendingReviewPhotoContext);
     
        

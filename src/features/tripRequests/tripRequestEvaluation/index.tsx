@@ -1,19 +1,20 @@
 
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
-import { SelectedTripRequestContext } from "../../../state/tripRequestEvals/selectedTripRequestContext";
+import { useTripRequestsStore } from "../store";
 import { deleteItinerary, getItineraryByIdRequest, updateItinerary } from "../../../api/supabase/itinerarySupabaseCalls";
 import { TripRequest } from "../../../shared/entities/tripRequest";
-import {  approvedItineraryRequest, deleteItineraryRequest, getAllItineraryRequest } from "../../../api/supabase/itineraryRequestSupabaseCalls";
-import { TripRequestsContext } from "../../../state/tripRequestEvals/tripRequestContext";
+import {  approvedItineraryRequest, deleteItineraryRequest } from "../../../api/supabase/itineraryRequestSupabaseCalls";
 import { useSessionStore } from "../../../state/useSessionStore";
 import { toast } from "react-toastify";
 import TripRequestEvalView from "./view";
 import { Form } from "./form";
 
 export default function TripRequestEval() {
-    const { selectedTripRequest, setSelectedTripRequest } = useContext(SelectedTripRequestContext)
-    const { setTripRequests} = useContext(TripRequestsContext)
+    const selectedTripRequest = useTripRequestsStore((s) => s.selected);
+    const select = useTripRequestsStore((s) => s.select);
+    // `reload`, not `load`: the read after a write sets the list with no check, as before the store.
+    const reload = useTripRequestsStore((s) => s.reload);
     const session = useSessionStore((s) => s.session)
     const [oldTripValues, setOldTripValues] = useState<TripRequest | null>(null)
 
@@ -45,16 +46,14 @@ export default function TripRequestEval() {
         if (id || formData.id){
             await deleteItinerary(formData);
         }
-        const updatedTripRequests = await getAllItineraryRequest();
-        setTripRequests(updatedTripRequests.data);
-        setSelectedTripRequest(null);
+        await reload();
+        select(null);
     }
 
     const rejectTripRequest = async (id: number | undefined) => {
         if (id) {
             await deleteItineraryRequest(id);
-            const updatedTripRequests = await getAllItineraryRequest();
-            setTripRequests(updatedTripRequests.data);
+            await reload();
         }
     }
 
@@ -71,9 +70,9 @@ export default function TripRequestEval() {
 
     useEffect(() => {
         return () => {
-            setSelectedTripRequest(null)
+            select(null)
         }
-    }, [setSelectedTripRequest]);
+    }, [select]);
 
     return (
         <TripRequestEvalView
