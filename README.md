@@ -92,10 +92,13 @@ The tool has no router. The Back button of the browser leaves the tool.
 A queue with a store of `createListStore` uses the helper `useStoreEntry`:
 
 ```ts
-'t-1': useStoreEntry(useSeaLifePhotosStore), // Sea Life
+// Sea Life
+'t-1': useStoreEntry(useSeaLifePhotosStore),
 ```
 
-A queue that keeps its selection in a React context of `src/state` uses the helper `contextEntry`. It gets no count. When you move a feature to a store, replace its line with `useStoreEntry(<the store>)`. For the two dive site queues, keep the helper `useDiveSiteEntry` around it: `useDiveSiteEntry(useStoreEntry(<the store>), <the selected record>, <the list>)`.
+The name of a queue is a comment line above its line, above its values and above its imports. Keep these comment lines: with them, two pull requests that each change one queue do not change lines that touch.
+
+A queue that keeps its selection in a React context of `src/state` uses the helper `contextEntry`. It gets no count. When you move a feature to a store, replace its line with `useStoreEntry(<the store>)`, and remove the values and the imports of that queue. For the two dive site queues, keep the helper `useDiveSiteEntry` around it: `useDiveSiteEntry(useStoreEntry(<the store>), <the selected record>, <the list>)`.
 
 A tool with no record (Photo Bucket) has the entry `null` and `tabContent: null` in the `tabs` array of `view.tsx`. It gets the full page and no "Back" button.
 

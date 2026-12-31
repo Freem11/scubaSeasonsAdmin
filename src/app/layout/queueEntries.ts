@@ -1,17 +1,27 @@
 import { useContext, useMemo } from 'react';
 import { StoreApi, UseBoundStore } from 'zustand';
 import { ListStore } from '../../state/createListStore';
+import { SitesArrayContext } from '../../state/sitesArrayContext';
+// The imports of each queue are below its name. A comment line is between two queues, so that a pull request
+// that changes one queue does not touch a line beside the lines of a different queue.
+// Sea Life
 import { useSeaLifePhotosStore } from '../../features/seaLifePhotos/store';
+// Dive Sites OLD
 import { PendingDiveSitesContext } from '../../state/diveSiteEvals/diveSitesContext';
 import { SelectedPendingDiveSiteContext } from '../../state/diveSiteEvals/selectedDiveSiteContext';
+// Dive Sites
 import { UnverifiedDiveSitesContext } from '../../state/unverifieddiveSiteEvals/diveSitesContext';
 import { SelectedUnverifiedDiveSiteContext } from '../../state/unverifieddiveSiteEvals/selectedDiveSiteContext';
+// Review Photos
 import { SelectedPendingReviewPhotoContext } from '../../state/reviewPhotoEvals/selectedReviewPhotoContext';
+// Partner Requests
 import { SelectedPartnerRequestContext } from '../../state/partnerRequestEvals/selectedPartnerRequestContext';
+// Trip Requests
 import { SelectedTripRequestContext } from '../../state/tripRequestEvals/selectedTripRequestContext';
+// Sea Life Headers
 import { SpeciesContext } from '../../state/seaLifeHeaders/speciesContext';
+// Dive Site Headers
 import { SelectedDiveSiteWithHeadersContext } from '../../state/diveSitesWithHeaders/selectedDiveSiteWithHeadersContext';
-import { SitesArrayContext } from '../../state/sitesArrayContext';
 
 // What the shell knows about each queue. THIS FILE IS THE ONE PLACE where a queue tells the shell about its list and its record.
 // The shell (view.tsx, SideMenu.tsx) reads the entries. It does not import a feature store or a feature context.
@@ -49,8 +59,12 @@ function useStoreEntry<T>(useStore: ListStoreHook<T>): QueueEntry {
   return useMemo(() => ({ count, hasSelection, clearSelection: () => select(null) }), [count, hasSelection, select]);
 }
 
-/** A queue that keeps its selection in a React context of `src/state`. It gives no count. */
-function contextEntry<T>(selected: T | null, setSelected: (value: T | null) => void): QueueEntry {
+/**
+ * A queue that keeps its selection in a React context of `src/state`. It gives no count.
+ * It is exported, so that the file compiles (`noUnusedLocals`) also when no queue uses it.
+ * Remove it when each queue has a store.
+ */
+export function contextEntry<T>(selected: T | null, setSelected: (value: T | null) => void): QueueEntry {
   return { hasSelection: selected !== null, clearSelection: () => setSelected(null) };
 }
 
@@ -76,27 +90,45 @@ function useDiveSiteEntry(base: QueueEntry, selected: { id: number } | null, lis
 // ---------- The entries
 
 export function useQueueEntries(): QueueEntries {
+  // The values that the lines below read. A queue with `useStoreEntry` alone needs no value here.
+  // Dive Sites OLD
   const diveSitesOld = useContext(SelectedPendingDiveSiteContext);
   const diveSitesOldList = useContext(PendingDiveSitesContext);
+  // Dive Sites
   const diveSites = useContext(SelectedUnverifiedDiveSiteContext);
   const diveSitesList = useContext(UnverifiedDiveSitesContext);
+  // Review Photos
   const reviewPhotos = useContext(SelectedPendingReviewPhotoContext);
+  // Partner Requests
   const partnerRequests = useContext(SelectedPartnerRequestContext);
+  // Trip Requests
   const tripRequests = useContext(SelectedTripRequestContext);
+  // Sea Life Headers
   const seaLifeHeaders = useContext(SpeciesContext);
+  // Dive Site Headers
   const diveSiteHeaders = useContext(SelectedDiveSiteWithHeadersContext);
 
-  // ONE LINE FOR EACH QUEUE. When a feature moves its list to a store of `createListStore`,
+  // ONE LINE FOR EACH QUEUE, below the name of the queue. When a feature moves its list to a store of `createListStore`,
   // replace its line with `useStoreEntry(<the store of the feature>)`. The count then shows in the side menu.
+  // Then remove the values and the imports of that queue above.
   return {
-    't-1': useStoreEntry(useSeaLifePhotosStore), // Sea Life
-    't-2': useDiveSiteEntry(contextEntry(diveSitesOld.selectedPendingDiveSite, diveSitesOld.setSelectedPendingDiveSite), diveSitesOld.selectedPendingDiveSite, diveSitesOldList.pendingDiveSites), // Dive Sites OLD
-    't-3': useDiveSiteEntry(contextEntry(diveSites.selectedUnverifiedDiveSite, diveSites.setSelectedUnverifiedDiveSite), diveSites.selectedUnverifiedDiveSite, diveSitesList.unverifiedDiveSites),     // Dive Sites
-    't-4': contextEntry(reviewPhotos.selectedReviewPhoto, reviewPhotos.setSelectedReviewPhoto), // Review Photos
-    't-5': contextEntry(partnerRequests.selectedPartnerRequest, partnerRequests.setSelectedPartnerRequest), // Partner Requests
-    't-6': contextEntry(tripRequests.selectedTripRequest, tripRequests.setSelectedTripRequest), // Trip Requests
-    't-7': null, // Photo Bucket: a tool, no record
-    't-8': contextEntry(seaLifeHeaders.species, seaLifeHeaders.setSpecies), // Sea Life Headers
-    't-9': contextEntry(diveSiteHeaders.selectedDiveSiteWithHeaders, diveSiteHeaders.setSelectedDiveSiteWithHeaders), // Dive Site Headers
+    // Sea Life
+    't-1': useStoreEntry(useSeaLifePhotosStore),
+    // Dive Sites OLD
+    't-2': useDiveSiteEntry(contextEntry(diveSitesOld.selectedPendingDiveSite, diveSitesOld.setSelectedPendingDiveSite), diveSitesOld.selectedPendingDiveSite, diveSitesOldList.pendingDiveSites),
+    // Dive Sites
+    't-3': useDiveSiteEntry(contextEntry(diveSites.selectedUnverifiedDiveSite, diveSites.setSelectedUnverifiedDiveSite), diveSites.selectedUnverifiedDiveSite, diveSitesList.unverifiedDiveSites),
+    // Review Photos
+    't-4': contextEntry(reviewPhotos.selectedReviewPhoto, reviewPhotos.setSelectedReviewPhoto),
+    // Partner Requests
+    't-5': contextEntry(partnerRequests.selectedPartnerRequest, partnerRequests.setSelectedPartnerRequest),
+    // Trip Requests
+    't-6': contextEntry(tripRequests.selectedTripRequest, tripRequests.setSelectedTripRequest),
+    // Photo Bucket: a tool, no record
+    't-7': null,
+    // Sea Life Headers
+    't-8': contextEntry(seaLifeHeaders.species, seaLifeHeaders.setSpecies),
+    // Dive Site Headers
+    't-9': contextEntry(diveSiteHeaders.selectedDiveSiteWithHeaders, diveSiteHeaders.setSelectedDiveSiteWithHeaders),
   };
 }
