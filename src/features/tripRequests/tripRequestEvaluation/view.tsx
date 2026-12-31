@@ -1,4 +1,4 @@
-import {  useState } from "react";
+import { ComponentProps, useState } from "react";
 import { Form } from "./form";
 import { TripRequest } from "../../../shared/entities/tripRequest";
 import styles from './styles.module.scss';
@@ -15,6 +15,28 @@ type TripRequestEvalViewProps = {
     validateTripRequest: (id: number | undefined, formData: Form) => void
     rejectTripRequest: (id: number | undefined) => void
   };
+
+// One line of the form: an icon, then the label above its value. `changed` gives the value the mark of a changed value.
+type LineProps = {
+    icon: ComponentProps<typeof Icon>['name']
+    label: string
+    value: string | undefined
+    changed?: boolean
+};
+
+function Line(props: LineProps) {
+    return (
+        <div className={styles.line}>
+            <div className={styles.icons}>
+                <Icon name={props.icon} width={24} height={24} color="currentColor" />
+            </div>
+            <div className="ss-field ss-field--plain">
+                <span className="ss-label">{props.label}</span>
+                <span className={`ss-value ${props.changed ? 'ss-value--changed' : ''}`}>{props.value}</span>
+            </div>
+        </div>
+    );
+}
 
 export default function TripRequestEvalView(props: TripRequestEvalViewProps) {
     const { register, handleSubmit, formState: { isSubmitting, errors } } = useForm<Form>({
@@ -35,272 +57,134 @@ export default function TripRequestEvalView(props: TripRequestEvalViewProps) {
         return null;
     }
 
+    // True when the two columns show a different value. With no original data, no value has the mark.
+    const isChanged = (updated: string | undefined, original: string | undefined) =>
+        props.oldValues !== undefined && (updated ?? '') !== (original ?? '');
+
+    // The order of the texts, the text boxes and the buttons is the order of the old form.
     return (
         <>
         {props.record?.requestType === "Edit" ?
-        <form onSubmit={handleSubmit(onSubmit, handleError)} className="cols col-12 mt-2 flex-column full-height">
-            <div className="mt-4 flex-column cols col-12">    
-                <div className={styles.formColumns}> 
-                    <div className={styles.formColumn}>
-                        <h3>Updated Data</h3>
-                        <div className={styles.row}>
-                            <Icon name="store"  
-                                width={24}
-                                height={24}
-                                color="currentColor"
-                            />
-                            <h6 className={styles.tagBox}>TripName: {props.record?.tripName}</h6>
-                        </div>
-                        <div className={styles.row}>
-                            <Icon name="link"  
-                                width={24}
-                                height={24}
-                                color="currentColor"
-                                style={{ 
-                                        cursor: 'pointer',
-                                        display: 'block', 
-                                        overflow: 'visible' 
-                                    }}
-                            />
-                            <h6 className={styles.tagBox}>
-                                <span style={{ overflow: 'hidden', textWrap:"wrap" }}>
-                                    Booking Page URL: {props.record?.BookingPage}
-                                </span>
-                            </h6>
-                        </div>                      
-                        <div className={styles.row}>
-                            <Icon name="currency-usd"  
-                                width={24}
-                                height={24}
-                                color="currentColor"
-                            />
-                            <h6 className={styles.tagBox}>Price: {props.record?.price}</h6>
-                        </div>          
-                        <div className={styles.row}>       
-                            <Icon name="calendar-start"  
-                                width={24}
-                                height={24}
-                                color="currentColor"
-                            />
-                            <h6 className={styles.tagBox}>Start Date: {props.record?.startDate}</h6>
-                        </div>         
-                        <div className={styles.row}>
-                            <Icon name="calendar-end"  
-                                width={24}
-                                height={24}
-                                color="currentColor"
-                            />
-                            <h6 className={styles.tagBox}>End Date: {props.record?.endDate}</h6>
-                        </div>          
-                        <div className={styles.column}>
-                            <div className={styles.row}>
-                                <Icon name="anchor"  
-                                    width={24}
-                                    height={24}
-                                    color="currentColor"
-                                    />
-                                Dive Sites:
+        <form onSubmit={handleSubmit(onSubmit, handleError)} className="ss-eval">
+            {/* "Updated Data" and "Original Data": side by side in a wide window, one below the other in a narrow window. */}
+            <div className="ss-columns">
+                <div className="ss-surface ss-card">
+                    <h3 className="ss-heading">Updated Data</h3>
+                    <Line icon="store" label="TripName: " value={props.record?.tripName} changed={isChanged(props.record?.tripName, props.oldValues?.tripName)} />
+                    <Line icon="link" label="Booking Page URL: " value={props.record?.BookingPage} changed={isChanged(props.record?.BookingPage, props.oldValues?.BookingPage)} />
+                    <Line icon="currency-usd" label="Price: " value={props.record?.price} changed={isChanged(props.record?.price, props.oldValues?.price)} />
+                    <Line icon="calendar-start" label="Start Date: " value={props.record?.startDate} changed={isChanged(props.record?.startDate, props.oldValues?.startDate)} />
+                    <Line icon="calendar-end" label="End Date: " value={props.record?.endDate} changed={isChanged(props.record?.endDate, props.oldValues?.endDate)} />
+                    <div className={styles.sites}>
+                        <div className={styles.sitesHead}>
+                            <div className={styles.icons}>
+                                <Icon name="anchor" width={24} height={24} color="currentColor" />
                             </div>
-                            <SiteSelector error={false} siteIds={props.record?.siteList || []}/>
+                            <span className="ss-label">Dive Sites:</span>
                         </div>
-                        <div className="cols col-12 flex ">
-                            <Label label="Details" className={styles.detailsField}>
-                                <textarea
-                                    className={`${styles.textarea} ${errors.siteList && styles.textareaError}`}
-                                    placeholder="What divers need to know about this trip..."
-                                    value={props.record?.description}
-                                    readOnly
-                                />
-                            </Label>  
-                        </div>
+                        <SiteSelector error={false} siteIds={props.record?.siteList || []}/>
                     </div>
-                    
-                    <div className={styles.formColumn}>      
-                        <h3>Original Data</h3>
-                        <div className={styles.row}>
-                            <div className={styles.icons}>
-                                <Icon name="store" />
-                            </div>
-                            <h6 className={styles.tagBox}>TripName: {props.oldValues?.tripName}</h6>
-                        </div>
-                        <div className={styles.row}>
-                            <div className={styles.icons}>
-                                <Icon name="link" />
-                            </div>
-                            <h6 className={styles.tagBox}>Booking Page URL: {props.oldValues?.BookingPage}</h6>
-                        </div>
-                        
-                        <div className={styles.row}>
-                            <Icon name="currency-usd"  
-                                width={24}
-                                height={24}
-                                color="currentColor"
-                            />
-                            <h6 className={styles.tagBox}>Price: {props.oldValues?.price}</h6>
-                        </div>
-            
-                        <div className={styles.row}>
-                            <div className={styles.icons}>
-                                <Icon name="calendar-start" width={24} height={24} />
-                            </div>
-                            <h6 className={styles.tagBox}>Start Date: {props.oldValues?.startDate}</h6>
-                        </div>
-            
-                        <div className={styles.row}>
-                            <div className={styles.icons}>
-                                <Icon name="calendar-end" width={24} height={24} />
-                            </div>
-                            <h6 className={styles.tagBox}>End Date: {props.oldValues?.endDate}</h6>
-                        </div>
-            
-                        <div className={styles.column}>
-                            <div className={styles.row}>
-                                <Icon name="anchor"  
-                                    width={24}
-                                    height={24}
-                                    color="currentColor"
-                                    />
-                                Dive Sites:
-                            </div>
-                            <SiteSelector error={false} siteIds={props.oldValues?.siteList || []}/>
-                        </div>
-
-                        <div className="cols col-12 flex ">
-                            <Label label="Details" className={styles.detailsField}>
-                                <textarea
-                                    className={`${styles.textarea} ${errors.siteList && styles.textareaError}`}
-                                    placeholder="What divers need to know about this trip..."
-                                    value={props.oldValues?.description}
-                                    readOnly
-                                />
-                            </Label>  
-                        </div>       
-                    </div>
-                </div>                    
-                <div className="cols col-9 mt-8 flex-row-between gap-10">                   
-                    <div className="col-5">
-                        <Button
-                        onClick={() => setButtonPressed(1)}
-                        className="btn-md bg-primary"
-                        type="submit"
-                        disabled={isSubmitting}
-                        >Approve</Button>
-                    </div>                     
-                    <div className="col-5">
-                        <Button
-                        onClick={() => setButtonPressed(2)}
-                        className="btn-md"
-                        type="submit"
-                        >Reject</Button>
-                    </div>
+                    <Label label="Details" className={`ss-field ${styles.details}`}>
+                        <textarea
+                            className={`${styles.textarea} ${errors.siteList ? styles.textareaError : ''}`}
+                            placeholder="What divers need to know about this trip..."
+                            aria-label="Details"
+                            value={props.record?.description}
+                            readOnly
+                        />
+                    </Label>
                 </div>
-                
+
+                <div className="ss-surface ss-card">
+                    <h3 className="ss-heading">Original Data</h3>
+                    <Line icon="store" label="TripName: " value={props.oldValues?.tripName} />
+                    <Line icon="link" label="Booking Page URL: " value={props.oldValues?.BookingPage} />
+                    <Line icon="currency-usd" label="Price: " value={props.oldValues?.price} />
+                    <Line icon="calendar-start" label="Start Date: " value={props.oldValues?.startDate} />
+                    <Line icon="calendar-end" label="End Date: " value={props.oldValues?.endDate} />
+                    <div className={styles.sites}>
+                        <div className={styles.sitesHead}>
+                            <div className={styles.icons}>
+                                <Icon name="anchor" width={24} height={24} color="currentColor" />
+                            </div>
+                            <span className="ss-label">Dive Sites:</span>
+                        </div>
+                        <SiteSelector error={false} siteIds={props.oldValues?.siteList || []}/>
+                    </div>
+                    <Label label="Details" className={`ss-field ${styles.details}`}>
+                        <textarea
+                            className={`${styles.textarea} ${errors.siteList ? styles.textareaError : ''}`}
+                            placeholder="What divers need to know about this trip..."
+                            aria-label="Details"
+                            value={props.oldValues?.description}
+                            readOnly
+                        />
+                    </Label>
+                </div>
+            </div>
+
+            <div className="ss-actions">
+                <Button
+                onClick={() => setButtonPressed(1)}
+                variant="primary"
+                type="submit"
+                disabled={isSubmitting}
+                >Approve</Button>
+                <Button
+                onClick={() => setButtonPressed(2)}
+                variant="danger"
+                type="submit"
+                >Reject</Button>
             </div>
         </form>
             :
-            <form onSubmit={handleSubmit(onSubmit, handleError)} className="cols col-12 mt-8 flex-column full-height">
-                <div className="mt-4 flex-column cols col-12">
-                    <div className={styles.formColumns}>
-                    <div className={styles.formColumn}>
-                        <div className={styles.row}>
-                            <div className={styles.icons}>
-                            <Icon name="store"  
-                                width={24}
-                                height={24}
-                                color="currentColor"
-                            />
-                            </div>
-                            <h6 className={styles.tagBox}>TripName: {props.record?.tripName}</h6>
-                        </div>
-                        <div className={styles.row}>
-                            <div className={styles.icons}>
-                                <Icon name="link"  
-                                width={24}
-                                height={24}
-                                color="currentColor"
-                            />
-                            </div>
-                            <h6 className={styles.tagBox}>Booking Page URL: {props.record?.BookingPage}</h6>
-                        </div>
-                        
-                        <div className={styles.row}>
-                            <div className={styles.icons}>
-                                <Icon name="currency-usd"  
-                                width={24}
-                                height={24}
-                                color="currentColor"
-                                />
-                            </div>
-                            <h6 className={styles.tagBox}>Price: {props.record?.price}</h6>
-                        </div>
-            
-                        <div className={styles.row}>
-                            <div className={styles.icons}>
-                                <Icon name="calendar-start"  
-                                width={24}
-                                height={24}
-                                color="currentColor"
-                                />
-                            </div>
-                            <h6 className={styles.tagBox}>Start Date: {props.record?.startDate}</h6>
-                        </div>
-            
-                        <div className={styles.row}>
-                            <div className={styles.icons}>
-                                <Icon name="calendar-end"  
-                                    width={24}
-                                    height={24}
-                                    color="currentColor"
-                                />
-                            </div>
-                            <h6 className={styles.tagBox}>End Date: {props.record?.endDate}</h6>
-                        </div>
-            
+            <form onSubmit={handleSubmit(onSubmit, handleError)} className="ss-eval">
+                <div className="ss-columns">
+                    <div className="ss-surface ss-card">
+                        <Line icon="store" label="TripName: " value={props.record?.tripName} />
+                        <Line icon="link" label="Booking Page URL: " value={props.record?.BookingPage} />
+                        <Line icon="currency-usd" label="Price: " value={props.record?.price} />
+                        <Line icon="calendar-start" label="Start Date: " value={props.record?.startDate} />
+                        <Line icon="calendar-end" label="End Date: " value={props.record?.endDate} />
                     </div>
-                
-                     <div className={styles.column}>
-                            <div className={styles.row}>
-                                <Icon name="anchor"  
-                                    width={24}
-                                    height={24}
-                                    color="currentColor"
-                                    />
-                                Dive Sites:
+
+                    <div className="ss-surface ss-card">
+                        <div className={`${styles.sites} ${styles.sitesFirst}`}>
+                            <div className={styles.sitesHead}>
+                                <div className={styles.icons}>
+                                    <Icon name="anchor" width={24} height={24} color="currentColor" />
+                                </div>
+                                <span className="ss-label">Dive Sites:</span>
                             </div>
                             <SiteSelector error={false} siteIds={props.record?.siteList || []}/>
                         </div>
                     </div>
-                    <div className="cols col-12 mt-8 flex-row-between gap-10 justify-center">
-                        <Label label="Details" className={styles.detailsField}>
-                            <textarea
-                                className={`${styles.textarea} ${errors.siteList && styles.textareaError}`}
-                                placeholder="What divers need to know about this trip..."
-                                {...register('description', )}
-                            />
-                        </Label>  
-                    </div>
-                    <div className="cols col-8 mt-8 flex-row-between gap-10">                   
-                        <div className="col-5">
-                            <Button
-                            onClick={() => setButtonPressed(1)}
-                            className="btn-md bg-primary"
-                            type="submit"
-                            disabled={isSubmitting}
-                            >Approve</Button>
-                        </div>                     
-                        <div className="col-5">
-                            <Button
-                            onClick={() => setButtonPressed(2)}
-                            className="btn-md"
-                            type="submit"
-                            >Reject</Button>
-                        </div>
-                    </div>
+                </div>
+                <div className="ss-surface ss-card">
+                    <Label label="Details" className={`ss-field ss-field--plain ${styles.details}`}>
+                        <textarea
+                            className={`${styles.textarea} ${errors.siteList ? styles.textareaError : ''}`}
+                            placeholder="What divers need to know about this trip..."
+                            aria-label="Details"
+                            {...register('description', )}
+                        />
+                    </Label>
+                </div>
+                <div className="ss-actions">
+                    <Button
+                    onClick={() => setButtonPressed(1)}
+                    variant="primary"
+                    type="submit"
+                    disabled={isSubmitting}
+                    >Approve</Button>
+                    <Button
+                    onClick={() => setButtonPressed(2)}
+                    variant="danger"
+                    type="submit"
+                    >Reject</Button>
                 </div>
             </form>
         }
         </>
     )
-   
-    
 }

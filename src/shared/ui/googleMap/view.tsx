@@ -158,8 +158,9 @@ export default function MapView(props: MapViewProps) {
 
 
       <div className={style.zoomButtonContainer}>
-        <RoundButtonIcon icon={<Icon name="plus" color="blue" onClick={zoomMapIn} />} />
-        <RoundButtonIcon icon={<Icon name="minus" color="blue"  onClick={zoomMapOut} />} />
+        {/* The handler is on the button, not on the mark: a click on each part of the 44 px button changes the zoom. */}
+        <RoundButtonIcon onClick={zoomMapIn} icon={<Icon name="plus" color="blue" />} />
+        <RoundButtonIcon onClick={zoomMapOut} icon={<Icon name="minus" color="blue" />} />
       </div>
 
     </GoogleMap>

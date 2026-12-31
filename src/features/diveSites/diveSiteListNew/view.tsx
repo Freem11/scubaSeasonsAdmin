@@ -1,15 +1,22 @@
-import {useCallback, useContext, useEffect} from "react";
+import {KeyboardEvent, useCallback, useContext, useEffect} from "react";
 
 import { SitesArrayContext } from "../../../state/sitesArrayContext";
 import { ShopsArrayContext } from '../../../state/shopsArrayContext';
 import { MapContext } from "../../../shared/ui/googleMap/mapContext";
 import { DiveSite } from "../../../shared/entities/diveSite";
-import style from './styles.module.scss';
 import { useDiveSitesStore } from "../store";
 
 type UnverifiedDiveSiteListProps = {
     unverifiedDiveSitesList: DiveSite[] | null
   };
+
+// Enter or Space on a row does the same as a click on the row.
+const clickWithKeyboard = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        event.currentTarget.click();
+    }
+};
 
 export default function UnverifiedDiveSiteListView(props: UnverifiedDiveSiteListProps) {
     const { setInitialPoint, mapRef } = useContext(MapContext);
@@ -41,13 +48,21 @@ export default function UnverifiedDiveSiteListView(props: UnverifiedDiveSiteList
         }
     }, [props.unverifiedDiveSitesList,  selectedUnverifiedDiveSite, setSelectedUnverifiedDiveSite, setupMap])
 
+    // The root keeps `mt-4 flex-column`, and each row is a direct <div> child: the shell and the smoke runner find the rows with them.
     return (
-        <div className="mt-4 flex-column">
+        <div className="mt-4 flex-column ss-list">
             {props.unverifiedDiveSitesList && props.unverifiedDiveSitesList.map((record: DiveSite) => {
                 return (
-                    <div className={style.cardMain} key={record.id} onClick={() => setupMap(record)}>
-                        <div className='py-2'>
-                            <div>{record.name}</div>
+                    <div
+                        className={`ss-row ${selectedUnverifiedDiveSite?.id === record.id ? 'ss-row--selected' : ''}`}
+                        key={record.id}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => setupMap(record)}
+                        onKeyDown={clickWithKeyboard}
+                    >
+                        <div className="ss-row_text">
+                            <div className="ss-row_title">{record.name}</div>
                         </div>
                     </div>
                 )

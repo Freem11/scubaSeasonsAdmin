@@ -369,7 +369,7 @@ const Select = React.forwardRef<HTMLInputElement, SelectProps>(function Select(_
           </span>
         )}
 
-        <button className="ssrc-select_trigger-button"></button>
+        <button type="button" className="ssrc-select_trigger-button"></button>
       </div>
 
       <menu className="ssrc-select_dropdown-wrapper">

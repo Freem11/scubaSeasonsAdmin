@@ -9,7 +9,7 @@ export type RoundButtonProps = {
 
 export default function RoundButtonIcon(props: RoundButtonProps) {
   return (
-    <button onClick={props.onClick} className={`btn ${style.button} ${props.className ?? ''}`}>
+    <button type="button" onClick={props.onClick} className={`btn ${style.button} ${props.className ?? ''}`}>
       <i className={style.icon}>{props.icon}</i>
     </button>
   );

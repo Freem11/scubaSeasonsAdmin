@@ -60,7 +60,7 @@ export default function SignOutButton() {
   };
 
   return (
-    <Button className="btn-md" type="button" onClick={handleSignOut} disabled={isSigningOut}>
+    <Button variant="quiet" type="button" onClick={handleSignOut} disabled={isSigningOut}>
       {screenData.AdminLayout.signOut}
     </Button>
   );

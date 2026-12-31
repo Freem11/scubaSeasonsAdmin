@@ -1,63 +1,45 @@
-@import "../../../styles/variables.scss";
+// The record of the Dive Site Headers queue. The colours, the cards and the text styles come from the shared classes
+// (src/styles/shared.scss): ss-eval, ss-surface, ss-card, ss-heading, ss-note, ss-media.
+// This module holds only the layout that this record needs.
 
-// Header photo cards. The class names are the same as in the sea life headers view.
-// The cards go in a row and wrap. The padding keeps the outline of the selected
-// photo inside the card, because the column hides overflow.
-.cardMain {
-  display: inline-block;
-  vertical-align: top;
-  margin: 0 12px 12px 0;
-  padding: 4px;
+// The header image that the dive site has now.
+.current {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
 }
 
-.pic {
-  line-height: 0;
+// The frame of that photo (ss-media--hero shows the full photo). The limit keeps a small file sharp.
+.currentPhoto {
+  align-self: flex-start;
+  width: 100%;
+  max-width: 520px;
 }
 
-// All photos of this view have one size. The border is added around the photo.
-.pic img {
-  box-sizing: content-box;
-  display: block;
-  width: 200px;
-  height: 150px;
-  object-fit: cover;
+// The photos that the user can choose from.
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
 }
 
-.image {
-  border-radius: 5%;
-  border: 6px solid transparent;
+// One photo option. A click makes it the header image.
+.option {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
 }
 
-// The selected photo has a thick ring in two tones (10px in total).
-// The ring is the signal, not the colour.
-.imageSelected {
-  border-radius: 5%;
-  border: 6px solid $secondaryYellow;
-  outline: 4px solid $themeBlack;
+.option:hover {
+  background-color: var(--ss-wash-sel);
 }
 
-.textInputTitle {
-    text-align: center;
-    background-color: transparent;
-    font-size: 24px;
-    color: darkgrey;
-    text-align: center;
-  }
-
-.textInput {
-  text-align: center;
-  background-color: transparent;
-  font-size: 16px;
-  color: darkgrey;
-}
-
-
-
-.tagBox {
-    color: black;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    width: 50%;
+// The option that is the header image now: a ring and a wash. The ring is a shape, so the state does not depend on a hue.
+.optionChosen {
+  border-color: var(--ss-ring);
+  background-color: var(--ss-wash-sel);
 }

@@ -41,66 +41,61 @@ export default function DiveSiteEvalView(props: SeaLifePhotoEvalViewProps) {
         return null;
     }
 
+    // The order of the map, the fields and the buttons is the order of the old form.
     return (
-        <form onSubmit={handleSubmit(onSubmit, handleError)} className="cols col-12 mt-2 flex-column full-height">
-            <div style={{height: '70vh', width: '100%'}}>
+        <form onSubmit={handleSubmit(onSubmit, handleError)} className="ss-eval ss-eval--split">
+            <div className={style.map}>
                 <MapLoader/>
             </div>
-            <div style={{height: '30vh'}}>
-            <div className="mt-2">
-                <div className="col-12 my-2">
+
+            <div className="ss-eval_part">
+                <div className="ss-surface ss-card">
                     <TextInput
-                        className={style.textInputTitle}
-                        style={{textAlign: 'center', backgroundColor: "transparent"}}
+                        className={style.title}
+                        aria-label="Dive site name"
                         error={errors.siteName}
                         {...register('siteName', FormRules.siteName)}
                     />
+                    <div className="ss-field">
+                        <span className="ss-label">Contributor: </span>
+                        <span className="ss-value">{props.diveSite?.newusername}</span>
+                    </div>
+                    <div className={style.pair}>
+                        <label className="ss-field ss-field--plain">
+                            <span className="ss-label">Lat:</span>
+                            <TextInput
+                                error={errors.latitude}
+                                {...register('latitude', FormRules.latitude)}
+                            />
+                        </label>
+                        <label className="ss-field ss-field--plain">
+                            <span className="ss-label">Lng:</span>
+                            <TextInput
+                                error={errors.longitude}
+                                {...register('longitude', FormRules.longitude)}
+                            />
+                        </label>
+                    </div>
                 </div>
-            </div>
 
-            <div className="col-12 flex-row-between mt-2" style={{alignItems: 'center', justifyContent: 'space-between'}}>
-                <h6 className={style.tagBox}>Contributor: {props.diveSite?.newusername}</h6>
-                <h6 className={style.tagBox}>
-                    Lat:
-                    <TextInput
-                        className={style.textInput}
-                        style={{backgroundColor: "transparent"}}
-                        error={errors.latitude}
-                        {...register('latitude', FormRules.latitude)}
-                    />
-                  </h6>
-                <h6 className={style.tagBox}>
-                    Lng:
-                    <TextInput
-                        className={style.textInput}
-                        style={{backgroundColor: "transparent"}}
-                        error={errors.longitude}
-                        {...register('longitude', FormRules.longitude)}
-                    />
-                </h6>
-            </div>
-            <div className="cols col-12 mt-8 flex-row-between">
-                <div className="col-3">
+                <div className="ss-actions">
                     <Button
                         onClick={() => setButtonPressed(1)}
-                        className="btn-md bg-primary"
+                        variant="primary"
                         type="submit"
                         disabled={isSubmitting}
-                      >
-                          Approve
-                      </Button>
+                    >
+                        Approve
+                    </Button>
+                    <Button
+                        onClick={() => setButtonPressed(2)}
+                        variant="danger"
+                        type="submit"
+                    >
+                        Reject
+                    </Button>
                 </div>
-                 <div className="col-3">
-                      <Button
-                          onClick={() => setButtonPressed(2)}
-                          className="btn-md"
-                          type="submit"
-                      >
-                          Reject
-                      </Button>
-                 </div>
             </div>
-          </div>
         </form>
     )
 }

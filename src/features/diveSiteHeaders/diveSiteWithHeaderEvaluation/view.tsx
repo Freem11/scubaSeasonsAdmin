@@ -53,46 +53,52 @@ export default function DiveSitesWithHeadersView({ diveSiteId, currentPhoto, set
         }
     };
 
-       return (
-        <> 
-    <h3>Selected Header Image</h3>
-        {currentPhoto && currentPhoto.photo_path&&
-            <div className={style.cardMain} onClick={() => null}>
-            <div className={style.pic}>
-                <img
-                    src={`${cloudflareBucketUrl}${currentPhoto.photo_path.split("/").pop()}`}
-                    width={200}
-                    style={{borderRadius: "5%"}}
-                />
-            </div>
-        </div>}
-
-        {!currentPhoto &&
-            <div className={style.cardMain} onClick={() => null}>
-            <div className={style.pic}>
-            </div>
-            <div className="full-height flex-column">
-                <div>No Image Selected</div>
-            </div>
-        </div>}
-          
-        <h3>Header Image Options</h3>
-
-            {headers && headers.map((record) => {
-                const photoName = record.photo_path.split('/').pop();
-
-                return (
-                    <div className={style.cardMain} key={record.id} onClick={() => updateHeaderImageSelection(record)}>
-                        <div className={style.pic}>
+    // The order of the headings and the photos is the order of the old form.
+    return (
+        <div className="ss-eval">
+            <div className="ss-surface ss-card">
+                <h3 className="ss-heading">Selected Header Image</h3>
+                {currentPhoto && currentPhoto.photo_path&&
+                    <div className={style.current} onClick={() => null}>
+                        <div className={`ss-media ss-media--hero ${style.currentPhoto}`}>
                             <img
-                                src={`${cloudflareBucketUrl}${photoName}`}
-                                width={200}
-                                className={currentPhoto && currentPhoto.id === record.id ? style.imageSelected :  style.image}
+                                src={`${cloudflareBucketUrl}${currentPhoto.photo_path.split("/").pop()}`}
+                                alt=""
                             />
                         </div>
-                    </div>
-                );
-            })}
-        </>
+                    </div>}
+
+                {!currentPhoto &&
+                    <div className={style.current} onClick={() => null}>
+                        <div className="ss-note">No Image Selected</div>
+                    </div>}
+            </div>
+
+            <div className="ss-surface ss-card">
+                <h3 className="ss-heading">Header Image Options</h3>
+
+                <div className={style.options}>
+                    {headers && headers.map((record) => {
+                        const photoName = record.photo_path.split('/').pop();
+                        const isChosen = currentPhoto !== null && currentPhoto.id === record.id;
+
+                        return (
+                            <div
+                                className={`${style.option} ${isChosen ? style.optionChosen : ''}`}
+                                key={record.id}
+                                onClick={() => updateHeaderImageSelection(record)}
+                            >
+                                <div className="ss-media ss-media--tile">
+                                    <img
+                                        src={`${cloudflareBucketUrl}${photoName}`}
+                                        alt=""
+                                    />
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+        </div>
     );
 }
