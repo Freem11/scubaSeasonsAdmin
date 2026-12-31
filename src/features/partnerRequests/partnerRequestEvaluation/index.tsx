@@ -1,18 +1,18 @@
 import {
   grabPartnerRequestById,
   insertNewShop,
-  partnerRequests,
   updateValidatePartnerRequestByUserId,
   updateProfileByUserId
 } from '../../../api/supabase/partnerRequestSupabaseCalls';
-import { SelectedPartnerRequestContext } from '../../../state/partnerRequestEvals/selectedPartnerRequestContext';
-import { PartnerRequestsContext } from '../../../state/partnerRequestEvals/partnerRequestsContext';
-import { useCallback, useContext, useEffect, useState } from 'react';
+import { usePartnerRequestsStore } from '../store';
+import { useCallback, useEffect, useState } from 'react';
 import PartnerRequestEvalView from './view';
 
 export default function PartnerRequestEval() {
-  const { selectedPartnerRequest, setSelectedPartnerRequest } = useContext(SelectedPartnerRequestContext);
-  const { setPartnerRequests } = useContext(PartnerRequestsContext);
+  const selectedPartnerRequest = usePartnerRequestsStore((s) => s.selected);
+  const select = usePartnerRequestsStore((s) => s.select);
+  // `reload`, not `load`: the read after a write sets the list with no check, as before the store.
+  const reload = usePartnerRequestsStore((s) => s.reload);
   const [isLoading, setIsLoading] = useState(false)
 
   const onApprove = useCallback(async () => {
@@ -23,16 +23,15 @@ export default function PartnerRequestEval() {
         await insertNewShop(partnerRequestById);
         await updateValidatePartnerRequestByUserId(partnerRequestById.userId, true);
         await updateProfileByUserId(partnerRequestById.userId, true);
-        setSelectedPartnerRequest(null);
-        const { data } = await partnerRequests();
-        setPartnerRequests(data);
+        select(null);
+        await reload();
       } catch (e) {
         console.log(e);
       } finally {
         setIsLoading(false);
       }
     }
-  }, [selectedPartnerRequest?.id, setPartnerRequests, setSelectedPartnerRequest])
+  }, [selectedPartnerRequest?.id, reload, select])
 
   const onReject = useCallback(async () => {
     if (selectedPartnerRequest?.id) {
@@ -40,22 +39,21 @@ export default function PartnerRequestEval() {
         setIsLoading(true);
         await updateValidatePartnerRequestByUserId(selectedPartnerRequest.userId, false);
         await updateProfileByUserId(selectedPartnerRequest.userId, false);
-        setSelectedPartnerRequest(null);
-        const { data } = await partnerRequests();
-        setPartnerRequests(data);
+        select(null);
+        await reload();
       } catch (e) {
         console.log(e);
       } finally {
         setIsLoading(false);
       }
     }
-  }, [selectedPartnerRequest?.id, selectedPartnerRequest?.userId, setPartnerRequests, setSelectedPartnerRequest])
+  }, [selectedPartnerRequest?.id, selectedPartnerRequest?.userId, reload, select])
 
     useEffect(() => {
         return () => {
-            setSelectedPartnerRequest(null);
+            select(null);
         }
-    }, [setSelectedPartnerRequest]);
+    }, [select]);
 
   return (
     <PartnerRequestEvalView
