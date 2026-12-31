@@ -162,6 +162,13 @@
       {
         "signOut": "Sign out",
         "signOutConfirm": "Sign out of the admin tool?",
-        "signedInAs": "Signed in as"
+        "brandName": "Scuba Seasons",
+        "brandSub": "Admin tool",
+        "queues": "Queues",
+        "signedInAs": "Signed in as",
+        "back": "Back",
+        "backTo": "to",
+        "roomToDeep": "Deep room",
+        "roomToLight": "Shallow room"
       }
     }

@@ -1,0 +1,367 @@
+/* The shell of the admin tool: side menu, rail, header, and the regions of the page (view.tsx, SideMenu.tsx).
+   Each colour is a token of src/styles/tokens.scss. A class that starts with `ss-` belongs to the shell or to src/styles/shared.scss. */
+
+.ss-shell {
+  --ss-main-pad: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--ss-ground);
+  background-image: var(--ss-lava);
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 42vh;
+  color: var(--ss-fg);
+  color-scheme: light;
+  font-family: var(--ss-font);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+:root[data-ss-room='deep'] .ss-shell {
+  color-scheme: dark;
+}
+
+/* ---------- Side menu */
+
+.ss-side {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 240px;
+  min-width: 0;
+  box-shadow: var(--ss-side-in);
+  color: var(--ss-chrome-fg);
+}
+
+/* The metal moves with the content (`local`): the dark foot of the light room stays under the foot block. */
+.ss-side_body {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 20px 26px 20px 16px;
+  background-image: var(--ss-side);
+  background-attachment: local;
+}
+
+/* The metal rail: 10 px on the inner edge of the side menu. */
+.ss-side_rail {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 10px;
+  background-image: var(--ss-rail);
+  box-shadow: var(--ss-rail-in);
+}
+
+.ss-brand_name {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.45;
+  text-shadow: var(--ss-lip);
+}
+
+.ss-brand_sub {
+  font-size: 12px;
+}
+
+.ss-nav_list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ss-nav_item {
+  position: relative;
+  margin: 0;
+}
+
+.ss-nav_button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--ss-chrome-fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: none;
+}
+
+.ss-nav_button:hover {
+  background-color: var(--ss-wash);
+}
+
+/* The active queue: a wash, heavier text and a line in the ring colour. */
+.ss-nav_button[aria-current='page'] {
+  background-color: var(--ss-wash-strong);
+  box-shadow: inset 0 -2px 0 var(--ss-ring);
+  font-weight: 700;
+  text-shadow: var(--ss-glyph);
+}
+
+/* Room for the count pill. */
+.ss-nav_item--counted .ss-nav_button {
+  padding-right: 60px;
+}
+
+.ss-count {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  min-width: 24px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background-color: var(--ss-pill);
+  color: var(--ss-chrome-fg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* The foot block is 160 px high with the padding of the menu: the dark part of the metal (light room) is 160 px high. */
+.ss-side_foot {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 140px;
+  margin-top: auto;
+  color: var(--ss-foot);
+  font-size: 12px;
+}
+
+.ss-side_foot-label {
+  font-weight: 600;
+}
+
+.ss-session-email {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Page: header and regions */
+
+.ss-page {
+  display: flex;
+  flex: 999 1 560px;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ss-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--ss-chrome-line);
+  background-image: var(--ss-top);
+  box-shadow: var(--ss-top-in);
+  color: var(--ss-chrome-fg);
+}
+
+.ss-header_left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ss-header_right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ss-header_title {
+  margin: 0;
+  color: var(--ss-chrome-fg);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: var(--ss-lip);
+}
+
+/* A button on the metal of the header: "Back" and the room switch. */
+.ss-chrome-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--ss-chrome-line);
+  border-radius: 8px;
+  background-color: var(--ss-wash);
+  color: var(--ss-chrome-fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: none;
+}
+
+.ss-chrome-button:hover {
+  border-color: var(--ss-chrome-line);
+  background-color: var(--ss-wash-strong);
+}
+
+.ss-back_icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.ss-main {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--ss-main-pad);
+}
+
+/* A region is the list of the queue or the record of the queue. By default it is "paper": a card with the tokens
+   of the light room (tokens.scss), so a tab with its old styles is readable in the two rooms. */
+.ss-shell .ss-region {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background-color: var(--ss-surface);
+  background-image: var(--ss-fill);
+  box-shadow: var(--ss-glow);
+  color: var(--ss-fg);
+  color-scheme: light;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.ss-shell .ss-region:focus {
+  outline: none;
+}
+
+.ss-shell .ss-region:focus-visible {
+  outline: 2px solid var(--ss-ring);
+  outline-offset: 2px;
+}
+
+/* Paper in the deep room has no glow. */
+:root[data-ss-room='deep'] .ss-shell .ss-region {
+  box-shadow: none;
+}
+
+/* A region whose view uses the tokens (a root class `ss-list`, `ss-eval` or `ss-tool`). */
+.ss-shell .ss-region:has(.ss-list, .ss-eval, .ss-tool) {
+  overflow: visible;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+:root[data-ss-room='deep'] .ss-shell .ss-region:has(.ss-list, .ss-eval, .ss-tool) {
+  color-scheme: dark;
+}
+
+/* The list is one glass card. The seam of the deep room is a part of the background. */
+.ss-shell .ss-region--list:has(.ss-list) {
+  padding: 8px;
+  background-image: linear-gradient(180deg, var(--ss-seam-core) 0 1px, var(--ss-seam-edge) 1px 2px, transparent 2px), var(--ss-fill);
+}
+
+/* A record and a tool put their own cards on the ground of the room. */
+.ss-shell .ss-region:has(.ss-eval, .ss-tool) {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* The region that does not show: not visible and out of the accessibility tree, but with the size of the page.
+   It is not `display: none` and it has a height: a form with `height: 100%` and a Google map get a size there,
+   as in a region that shows. The content that is below the page is cut, so the page does not scroll for it. */
+.ss-shell .ss-region.ss-region--off {
+  position: absolute;
+  top: 0;
+  right: var(--ss-main-pad);
+  bottom: 0;
+  left: var(--ss-main-pad);
+  width: auto;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* ---------- A wide window: the menu stays, the page scrolls */
+
+@media (min-width: 800px) {
+  .ss-shell {
+    flex-wrap: nowrap;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .ss-side {
+    flex: 0 0 248px;
+    height: 100vh;
+  }
+
+  .ss-side_body {
+    overflow-y: auto;
+  }
+
+  .ss-page {
+    height: 100vh;
+  }
+
+  .ss-main {
+    overflow-y: auto;
+  }
+}
+
+/* ---------- A narrow window: the menu is above the page, the queues are in two columns */
+
+@media (max-width: 799px) {
+  .ss-shell {
+    --ss-main-pad: 16px;
+  }
+
+  .ss-nav_list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ss-header {
+    padding: 10px 16px;
+  }
+
+  .ss-back_queue {
+    display: none;
+  }
+}
