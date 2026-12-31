@@ -296,6 +296,24 @@
   background-image: linear-gradient(180deg, var(--ss-seam-core) 0 1px, var(--ss-seam-edge) 1px 2px, transparent 2px), var(--ss-fill);
 }
 
+/* The list shows only while no record is open. Most lists select their first row by themselves, so the look of a
+   selected row (the ring and the wash of `ss-row--selected`, shared.scss) said "you chose this row" when the user
+   chose nothing. Thus a row of the list region does not show that look. The pointer wash and the focus ring stay.
+   The class itself has no change: a row out of the list region shows the ring. */
+.ss-shell .ss-region--list .ss-row--selected {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.ss-shell .ss-region--list .ss-row--selected:hover {
+  background-color: var(--ss-wash-sel);
+}
+
+/* With no wash below it, the second line of the row keeps the muted colour. */
+.ss-shell .ss-region--list .ss-row--selected:not(:hover) .ss-row_meta {
+  color: var(--ss-muted);
+}
+
 /* A record and a tool put their own cards on the ground of the room. */
 .ss-shell .ss-region:has(.ss-eval, .ss-tool) {
   padding: 0;

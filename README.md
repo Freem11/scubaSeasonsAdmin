@@ -132,7 +132,7 @@ To add a token, add it to the two mixins `room-light` and `room-deep` in `tokens
 | Class | Use |
 |---|---|
 | `ss-list` | The root of a list view. Add `ss-list--grid` for photo tiles. |
-| `ss-row` | A list row. It is 56 px high or more. Add `ss-row--selected` for the selected row (a ring and a wash). Add `ss-row--tile` for a photo tile. |
+| `ss-row` | A list row. It is 56 px high or more. Add `ss-row--selected` for the selected row (a ring and a wash; the list of a queue does not show them, see rule 8). Add `ss-row--tile` for a photo tile. |
 | `ss-row_text`, `ss-row_title`, `ss-row_meta` | The text column of a row, its first line, its second line. |
 | `ss-badge` | A pill with one word. `ss-badge--gold` and `ss-badge--danger` change its colour. |
 | `ss-eval` | The root of an evaluation view. Add `ss-eval--split` for two columns (they become one column in a narrow window). |
@@ -203,7 +203,7 @@ The shared components take the look by themselves inside `ss-list`, `ss-eval` an
 5. Keep the hooks of the smoke checks: the list root `div.mt-4.flex-column` with its rows as direct `<div>` children, and the order and the texts of the inputs and the buttons of a record.
 6. Text has a contrast of 4.5:1 or more in the two rooms. Do not put `--ss-muted` text on a wash: in the deep room its contrast is below 4.5:1.
 7. A control that the user can click is 44 px high or more.
-8. A selected row uses `ss-row--selected`. Do not show a state with a colour change only.
+8. A selected row uses `ss-row--selected`. Do not show a state with a colour change only. In the list of a queue the class shows no ring and no wash: the list shows only while no record is open, and most lists select their first row by themselves. A row below the pointer has the wash, and a row with the keyboard focus has the ring.
 9. Do not add a new Sass file that starts with `@import`. Each one adds deprecation warnings to the build.
 
 ### How to examine the result
