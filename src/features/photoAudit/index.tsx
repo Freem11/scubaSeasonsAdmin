@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { fetchAllBucketKeys } from '../../api/r2/cloudflareAWSCalls';
+import Button from '../../shared/ui/button';
+import style from './styles.module.scss';
 import { 
   getSeaLifeWaitPhotoLinks,
   getSeaLifePhotoLinks,
@@ -66,78 +68,50 @@ const PhotoAuditTool = () => {
     runAudit();
   }, []);
 
-  if (loading) return <div style={{ padding: 20 }}>Running deep audit on ~1,600+ records...</div>;
+  // `ss-tool` is the root class of a tool with no record: the region then uses the tokens of the room.
+  if (loading) return <div className="ss-tool"><p className="ss-note">Running deep audit on ~1,600+ records...</p></div>;
 
   return (
-    <div style={{ padding: '20px', fontFamily: 'sans-serif', backgroundColor: '#f9f9f9', minHeight: '100vh' }}>
-      <h1>Data Integrity Audit</h1>
-      <button onClick={runAudit} style={{ padding: '10px 20px', cursor: 'pointer' }}>Re-run Audit</button>
-
-      <hr style={{ margin: '30px 0' }} />
+    <div className="ss-tool">
+      <div className={style.top}>
+        {/* The title of the page is the <h1> of the shell. The smoke runner reads each <h2> of this tool, so this title is not an <h2>. */}
+        <p className="ss-title" role="heading" aria-level={2}>Data Integrity Audit</p>
+        <Button variant="secondary" type="button" onClick={runAudit}>Re-run Audit</Button>
+      </div>
 
       {/* SECTION 1: ORPHANS */}
-      <section>
-        <h2 style={{ color: '#d9534f' }}>1. Orphaned Files ({orphans.length})</h2>
-        <p>These files exist in <strong>Cloudflare R2</strong> but have no reference in <strong>Supabase</strong>. (Safe to delete?)</p>
-        <div style={gridStyle}>
+      <section className="ss-surface ss-card">
+        <h2 className="ss-heading">1. Orphaned Files ({orphans.length})</h2>
+        <p className="ss-note ss-prose">These files exist in <strong>Cloudflare R2</strong> but have no reference in <strong>Supabase</strong>. (Safe to delete?)</p>
+        <div className={style.grid}>
           {orphans.map((key) => (
-            <div key={`orphan-${key}`} style={cardStyle}>
-              <img src={`${PUBLIC_BASE_URL}${key}`} alt="orphan" style={imgStyle} />
-              <p style={labelStyle}>{key}</p>
+            <div key={`orphan-${key}`} className={style.tile}>
+              <div className={`ss-media ${style.photo}`}>
+                <img src={`${PUBLIC_BASE_URL}${key}`} alt="orphan" loading="lazy" />
+              </div>
+              <p className={style.name}>{key}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <hr style={{ margin: '50px 0' }} />
-
       {/* SECTION 2: BROKEN LINKS */}
-      <section>
-        <h2 style={{ color: '#f0ad4e' }}>2. Broken Database Records ({brokenLinks.length})</h2>
-        <p>These filenames are in your <strong>Supabase</strong> tables, but the files are missing from <strong>Cloudflare</strong>.</p>
-        <div style={gridStyle}>
+      <section className="ss-surface ss-card">
+        <h2 className="ss-heading">2. Broken Database Records ({brokenLinks.length})</h2>
+        <p className="ss-note ss-prose">These filenames are in your <strong>Supabase</strong> tables, but the files are missing from <strong>Cloudflare</strong>.</p>
+        <div className={style.grid}>
           {brokenLinks.map((key, index) => (
-            <div key={`broken-${key}-${index}`} style={{ ...cardStyle, backgroundColor: '#fff0f0', borderColor: '#ffcccc' }}>
-               <div style={{ height: '100px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#cc0000', fontSize: '12px', textAlign: 'center' }}>
+            <div key={`broken-${key}-${index}`} className={`${style.tile} ${style.tileMissing}`}>
+               <div className={style.missing}>
                  File Missing in Bucket
                </div>
-               <p style={labelStyle}>{key}</p>
+               <p className={style.name}>{key}</p>
             </div>
           ))}
         </div>
       </section>
     </div>
   );
-};
-
-// Simple Styles
-const gridStyle: React.CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
-  gap: '15px',
-  marginTop: '20px'
-};
-
-const cardStyle: React.CSSProperties = {
-  border: '1px solid #ddd',
-  borderRadius: '8px',
-  padding: '8px',
-  backgroundColor: '#fff',
-  boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
-};
-
-const imgStyle: React.CSSProperties = {
-  width: '100%',
-  height: '100px',
-  objectFit: 'cover',
-  borderRadius: '4px'
-};
-
-const labelStyle: React.CSSProperties = {
-  fontSize: '10px',
-  wordBreak: 'break-all',
-  marginTop: '8px',
-  color: '#444'
 };
 
 export default PhotoAuditTool;
