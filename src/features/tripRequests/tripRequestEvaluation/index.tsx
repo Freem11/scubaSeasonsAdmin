@@ -7,8 +7,12 @@ import { TripRequest } from "../../../shared/entities/tripRequest";
 import {  approvedItineraryRequest, deleteItineraryRequest } from "../../../api/supabase/itineraryRequestSupabaseCalls";
 import { useSessionStore } from "../../../state/useSessionStore";
 import { toast } from "react-toastify";
+import screenData from "../../../shared/strings.json";
 import TripRequestEvalView from "./view";
 import { Form } from "./form";
+
+// A write that the row rules of the database stop gives no error. It changes 0 rows.
+const changedNoRows = (rows: unknown[] | null) => !rows || rows.length === 0;
 
 export default function TripRequestEval() {
     const selectedTripRequest = useTripRequestsStore((s) => s.selected);
@@ -26,7 +30,15 @@ export default function TripRequestEval() {
             return;
         }
 
-        await updateItinerary({
+        // The request write goes first. Only an admin can change a request, so an approval
+        // that fails stops here, before the trip write.
+        const approval = await approvedItineraryRequest(id || formData.id as number, approverId);
+        if (approval.error || changedNoRows(approval.data)) {
+            toast.error(`${screenData.TripRequests.notApproved} ${approval.error?.message ?? screenData.TripRequests.requestNoRows}`);
+            return;
+        }
+
+        const tripChange = await updateItinerary({
             startDate: formData.startDate,
             endDate: formData.endDate,
             tripName: formData.tripName,
@@ -39,8 +51,10 @@ export default function TripRequestEval() {
             requestType: formData.requestType,
             OriginalItineraryID: formData.OriginalItineraryID
         });
-
-        await approvedItineraryRequest(id || formData.id as number, approverId);
+        if (tripChange.error || changedNoRows(tripChange.data)) {
+            // The request is approved now, so the list reload below still runs.
+            toast.error(`${screenData.TripRequests.tripUpdateFailed} ${tripChange.error?.message ?? screenData.TripRequests.tripNoRows}`);
+        }
 
         // The request stays approved. Only "Reject" sets approved to false.
         if (id || formData.id){
@@ -52,9 +66,12 @@ export default function TripRequestEval() {
 
     const rejectTripRequest = async (id: number | undefined) => {
         if (id) {
-            const { error } = await deleteItineraryRequest(id);
-            // A write error: the user stays on the record. The call logs the error.
-            if (error) return;
+            const rejection = await deleteItineraryRequest(id);
+            // A write error or 0 changed rows: an error toast shows and the user stays on the record.
+            if (rejection.error || changedNoRows(rejection.data)) {
+                toast.error(`${screenData.TripRequests.notRejected} ${rejection.error?.message ?? screenData.TripRequests.requestNoRows}`);
+                return;
+            }
             await reload();
             // No selection = the shell shows the list again.
             select(null);

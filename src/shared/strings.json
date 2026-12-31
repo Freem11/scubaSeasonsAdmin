@@ -111,6 +111,13 @@
         "generalError": "Oops! Something went wrong... Please try again later.",
         "successCreating": "Created successfully!"
       },
+      "TripRequests": {
+        "notApproved": "Trip request not approved.",
+        "notRejected": "Trip request not rejected.",
+        "requestNoRows": "The database changed 0 rows. Make sure that your account is an admin account.",
+        "tripUpdateFailed": "The trip request is approved, but the update of the trip failed.",
+        "tripNoRows": "The database changed 0 rows. Make sure that the trip exists."
+      },
       "PasswordUpdate": {
         "header": "Update Password",
         "password1Placeholder": "Enter your new password",

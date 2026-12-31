@@ -13,6 +13,8 @@ export const getAllItineraryRequest = async () => {
   return response;
 };
 
+// The two updates below return the changed rows (.select('id')). The database lets only an admin
+// change a request: for other accounts it changes 0 rows and gives no error. The caller examines the list.
 export const deleteItineraryRequest = async (id: number) => {
   const response = await supabase
   .from('itineraryRequests')
@@ -20,7 +22,8 @@ export const deleteItineraryRequest = async (id: number) => {
     approved: false,
     updated_at: new Date(),
   })
-  .eq('id',id);
+  .eq('id',id)
+  .select('id');
 
   if (response.error) {
     console.log('couldn\'t do it: itinerary edit/delete request,', response.error);
@@ -37,7 +40,8 @@ export const approvedItineraryRequest = async (id: number, userId: string) => {
     approved: true,
     approved_by: userId, 
   })
-  .eq('id',id);
+  .eq('id',id)
+  .select('id');
 
   if (response.error) {
     console.log('couldn\'t do it: itinerary edit/delete request,', response.error);
