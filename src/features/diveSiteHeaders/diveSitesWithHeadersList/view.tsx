@@ -1,14 +1,13 @@
-import { useContext } from "react";
 import style from './styles.module.scss';
 import { DiveSiteWithHeader } from "../../../shared/entities/diveSiteWithHeader";
-import { SelectedDiveSiteWithHeadersContext } from "../../../state/diveSitesWithHeaders/selectedDiveSiteWithHeadersContext";
+import { useDiveSiteHeadersStore } from "../store";
 
 type SeaLifeHEadersListProps = {
     diveSitesWithHeaders: DiveSiteWithHeader[] | null
   };
 
 export default function DiveSiteWithHeadersView(props: SeaLifeHEadersListProps) {
-    const { setSelectedDiveSiteWithHeaders } = useContext(SelectedDiveSiteWithHeadersContext)
+    const setSelectedDiveSiteWithHeaders = useDiveSiteHeadersStore((s) => s.select);
 
 
     return (

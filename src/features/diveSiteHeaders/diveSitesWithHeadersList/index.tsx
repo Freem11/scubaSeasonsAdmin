@@ -1,23 +1,14 @@
-import { useContext, useEffect } from "react";
-import { DiveSitesWithHeadersContext } from "../../../state/diveSitesWithHeaders/diveSitesWithHeadersContext";
-import { getDiveSitesWithHeaders } from "../../../api/supabase/diveSiteHeadersSupabaseCalls";
+import { useEffect } from "react";
+import { useDiveSiteHeadersStore } from "../store";
 import DiveSiteWithHeadersView from "./view";
 
 export default function DiveSiteHeadersList() {
-    const { diveSitesWithHeaders, setDiveSitesWithHeaders} = useContext(DiveSitesWithHeadersContext)
-
+    const diveSitesWithHeaders = useDiveSiteHeadersStore((s) => s.items);
+    const load = useDiveSiteHeadersStore((s) => s.load);
 
     useEffect(() => {
-    getDiveSitesWithHeadersList()
-    },[])
-
-    const getDiveSitesWithHeadersList = async() => {
-        const diveSites = await getDiveSitesWithHeaders()
-        if(diveSites){
-            setDiveSitesWithHeaders(diveSites)
-        }
-     
-     };
+        load();
+    }, [load]);
 
     return (
         <DiveSiteWithHeadersView diveSitesWithHeaders={diveSitesWithHeaders} />
