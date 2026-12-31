@@ -1,21 +1,7 @@
-@import "../../../styles/variables.scss";
+// The list of the Sea Life queue: photo tiles. The colours and the tile come from the shared classes
+// (src/styles/shared.scss): ss-list, ss-list--grid, ss-row, ss-row--tile, ss-media, ss-row_title.
 
-.cardMain {
-    background-color: $primaryBlue;
-    width: 50%;
-    margin-top: 5px;
-    margin-bottom: 5px;
-    display:flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: $themeWhite;
-    font-weight: 200;
-    border-radius: 15px;
-    padding-top: 15px;
-    padding-bottom: 5px;
-}
-
-.pic {
-    border-radius: 30;
+// The name of the animal, in the centre under the photo.
+.label {
+    text-align: center;
 }

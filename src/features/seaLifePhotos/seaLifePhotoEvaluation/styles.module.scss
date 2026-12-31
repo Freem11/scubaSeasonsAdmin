@@ -1,41 +1,22 @@
-@import "../../../styles/variables.scss";
+// The record of the Sea Life queue. The colours, the cards and the fields come from the shared classes
+// (src/styles/shared.scss): ss-eval, ss-eval--split, ss-media, ss-surface, ss-card, ss-field, ss-label, ss-heading, ss-actions.
+// This module holds only the layout that this form needs.
 
-.textInputTitle {
-    text-align: center;
-    background-color: transparent;
-    font-size: 24px;
-    color: darkgrey;
-    text-align: center;
-  }
-
-.textInput {
-  text-align: center;
-  background-color: transparent;
-  font-size: 16px;
-  color: darkgrey;
+// The name of the animal: the title of the record.
+.title {
+  font-size: 20px;
+  font-weight: 700;
 }
 
-
-
-.tagBox {
-    color: black;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    width: 30%;
+// "Location": a line above it divides the card.
+.section {
+  padding-top: 10px;
+  border-top: 1px solid var(--ss-line);
 }
 
-
-@media (max-width: 768px) {
-  .formColumns {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: 1rem;
-  }
-}
-
-.formColumn {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+// Latitude and longitude, side by side.
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }

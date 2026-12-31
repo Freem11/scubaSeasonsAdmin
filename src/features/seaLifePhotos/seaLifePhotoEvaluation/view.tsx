@@ -44,87 +44,70 @@ export default function SeaLifePhotoEvalView(props: SeaLifePhotoEvalViewProps) {
         return null;
     }
     
+    // The order of the photo, the fields and the buttons is the order of the old form.
     return (
-        <form
-            onSubmit={handleSubmit(onSubmit, handleError)}
-            className="cols col-12 mt-2 flex-column full-height"
-            style={{ flexWrap: "nowrap" }}
-        >
-            <img src={`https://pub-c089cae46f7047e498ea7f80125058d5.r2.dev/${photoName}`} width={'60%'}></img>
-            <div className="mt-2">
-                <div className="col-12 my-2">
+        <form onSubmit={handleSubmit(onSubmit, handleError)} className="ss-eval ss-eval--split">
+            <div className="ss-media ss-media--hero">
+                <img src={`https://pub-c089cae46f7047e498ea7f80125058d5.r2.dev/${photoName}`} alt="" />
+            </div>
+
+            <div className="ss-eval_part">
+                <div className="ss-surface ss-card">
                     <TextInput
-                        className={style.textInputTitle}
-                        style={{textAlign: 'center', backgroundColor: "transparent"}}
+                        className={style.title}
+                        aria-label="Sea life name"
                         error={errors.seaCreature}
                         {...register('seaCreature', FormRules.seaCreature)}
                     />
-                </div>
-            </div>
-            <div className="cols col-12 mt-2 flex-row-between">
-                <div className="col-2"/>
-                <div className="col-8 flex-row-between mt-2" style={{alignItems: 'center', justifyContent: 'space-between'}}>
-                    <h6 className={style.tagBox}>Contributor: {props.photoRecord?.newusername}</h6>
-                    <h6 className={style.tagBox}>
-                        Date:
+                    <div className="ss-field">
+                        <span className="ss-label">Contributor: </span>
+                        <span className="ss-value">{props.photoRecord?.newusername}</span>
+                    </div>
+                    <label className="ss-field">
+                        <span className="ss-label">Date:</span>
                         <TextInput
-                            className={style.textInput}
-                            style={{backgroundColor: "transparent"}}
-                            error={errors.date} 
+                            error={errors.date}
                             {...register('date', FormRules.date)}
                         />
-                    </h6>
+                    </label>
+                    <h2 className={`ss-heading ${style.section}`}>Location</h2>
+                    <div className={style.pair}>
+                        <label className="ss-field ss-field--plain">
+                            <span className="ss-label">Lat:</span>
+                            <TextInput
+                                error={errors.latitude}
+                                {...register('latitude', FormRules.latitude)}
+                            />
+                        </label>
+                        <label className="ss-field ss-field--plain">
+                            <span className="ss-label">Lng:</span>
+                            <TextInput
+                                error={errors.longitude}
+                                {...register('longitude', FormRules.longitude)}
+                            />
+                        </label>
+                    </div>
                 </div>
-                <div className="col-2"/>
-                <h4 className="col-12 my-2" style={{color: "black"}}>Location</h4>
-                <div className="col-2"/>
-                <div className="col-8 flex-row-between mt-2" style={{alignItems: 'center', justifyContent: 'space-between'}}>
-                    <h6 className={style.tagBox}>
-                        Lat:
-                        <TextInput
-                            className={style.textInput}
-                            style={{backgroundColor: "transparent"}}
-                            error={errors.latitude} 
-                            {...register('latitude', FormRules.latitude)}
-                        />
-                    </h6>
-                    <h6 className={style.tagBox}>
-                        Lng:
-                        <TextInput
-                            className={style.textInput}
-                            style={{backgroundColor: "transparent"}}
-                            error={errors.longitude}
-                            {...register('longitude', FormRules.longitude)}
-                        />
-                    </h6>
-                </div>
-                <div className="col-2"/>
-            </div>
 
-            <div className="cols col-9 mt-8 flex-row-between">
-                <div className="col-3">
+                <div className="ss-actions">
                     <Button
                         onClick={() => setButtonPressed(1)}
-                        className="btn-md bg-primary"
+                        variant="primary"
                         type="submit"
                         disabled={isSubmitting}
                     >Approve</Button>
-                </div>
-             
-                <div className="col-3">
+
                     <Button
                         onClick={() => setButtonPressed(2)}
-                        className="btn-md"
+                        variant="danger"
                         type="submit"
                     >
                         Reject
                     </Button>
-                </div>
-                
-                <div className="col-3">
+
                     <Button
                         onClick={() => setButtonPressed(3)}
-                        className="btn-md bg-primary"
+                        variant="secondary"
                         type="submit"
                     >
                         Dive Site Header
