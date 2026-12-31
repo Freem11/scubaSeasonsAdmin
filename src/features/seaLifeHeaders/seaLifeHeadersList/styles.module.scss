@@ -1,37 +1,8 @@
-@import "../../../styles/variables.scss";
+// The list of the Sea Life Headers queue. The colours and the row come from the shared classes
+// (src/styles/shared.scss): ss-list, ss-row, ss-row_text, ss-row_title.
 
-.cardMain {
-    background-color: $primaryBlue;
-    width: 50%;
-    margin-top: 5px;
-    margin-bottom: 5px;
-    display:flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: $themeWhite;
-    font-weight: 200;
-    border-radius: 15px;
-    padding-top: 15px;
-    padding-bottom: 5px;
-}
-
-.cardMainAlt {
-    background-color: $secondaryYellow;
-    width: 50%;
-    margin-top: 5px;
-    margin-bottom: 5px;
-    display:flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: $themeBlack;
-    font-weight: 200;
-    border-radius: 15px;
-    padding-top: 15px;
-    padding-bottom: 5px;
-}
-
-.pic {
-    border-radius: 30;
+// A species with no header image. The broken border shows the state, not only the colour.
+.noImage {
+    border: 2px dashed var(--ss-structure);
+    background-color: var(--ss-gold-wash);
 }

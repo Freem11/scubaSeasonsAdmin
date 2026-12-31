@@ -19,7 +19,7 @@ import { SelectedPartnerRequestContext } from '../../state/partnerRequestEvals/s
 // Trip Requests
 import { SelectedTripRequestContext } from '../../state/tripRequestEvals/selectedTripRequestContext';
 // Sea Life Headers
-import { SpeciesContext } from '../../state/seaLifeHeaders/speciesContext';
+import { useSeaLifeHeadersStore } from '../../features/seaLifeHeaders/store';
 // Dive Site Headers
 import { SelectedDiveSiteWithHeadersContext } from '../../state/diveSitesWithHeaders/selectedDiveSiteWithHeadersContext';
 
@@ -104,7 +104,6 @@ export function useQueueEntries(): QueueEntries {
   // Trip Requests
   const tripRequests = useContext(SelectedTripRequestContext);
   // Sea Life Headers
-  const seaLifeHeaders = useContext(SpeciesContext);
   // Dive Site Headers
   const diveSiteHeaders = useContext(SelectedDiveSiteWithHeadersContext);
 
@@ -127,7 +126,7 @@ export function useQueueEntries(): QueueEntries {
     // Photo Bucket: a tool, no record
     't-7': null,
     // Sea Life Headers
-    't-8': contextEntry(seaLifeHeaders.species, seaLifeHeaders.setSpecies),
+    't-8': useStoreEntry(useSeaLifeHeadersStore),
     // Dive Site Headers
     't-9': contextEntry(diveSiteHeaders.selectedDiveSiteWithHeaders, diveSiteHeaders.setSelectedDiveSiteWithHeaders),
   };
