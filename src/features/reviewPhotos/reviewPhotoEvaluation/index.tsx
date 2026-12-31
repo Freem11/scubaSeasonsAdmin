@@ -34,7 +34,12 @@ export default function ReviewPhotoEval() {
   }
 
   const OkPhoto = async (reviewPhotoId: number) => {
-      await updateWithDecision(reviewPhotoId, "Approved")
+      const updated = await updateWithDecision(reviewPhotoId, "Approved")
+      // No updated row = the write failed (the call logs the error) or it changed no row: the user stays on the record.
+      if (!updated || updated.length === 0) return;
+      await reload();
+      // No selection = the shell shows the list again.
+      select(null)
   }
 
   const RejectPhoto = async (reviewPhotoId: number) => {

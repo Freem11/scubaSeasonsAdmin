@@ -52,8 +52,12 @@ export default function TripRequestEval() {
 
     const rejectTripRequest = async (id: number | undefined) => {
         if (id) {
-            await deleteItineraryRequest(id);
+            const { error } = await deleteItineraryRequest(id);
+            // A write error: the user stays on the record. The call logs the error.
+            if (error) return;
             await reload();
+            // No selection = the shell shows the list again.
+            select(null);
         }
     }
 
