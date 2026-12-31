@@ -327,6 +327,11 @@
     color: var(--ss-fg);
   }
 
+  // A control that the user can click is 44 px high or more (the README, "How to style a feature tab", rule 7).
+  .ssrc-select_trigger {
+    min-height: 44px;
+  }
+
   // The tick of a selected option takes the text colour, so it shows in the two rooms.
   .ssrc-select [role='option'][aria-selected='true']::before {
     background: currentColor;
