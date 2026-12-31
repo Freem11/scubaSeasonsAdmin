@@ -109,6 +109,7 @@ export default function TripRequestEvalView(props: TripRequestEvalViewProps) {
                                     className={`${styles.textarea} ${errors.siteList && styles.textareaError}`}
                                     placeholder="What divers need to know about this trip..."
                                     value={props.record?.description}
+                                    readOnly
                                 />
                             </Label>  
                         </div>
@@ -170,6 +171,7 @@ export default function TripRequestEvalView(props: TripRequestEvalViewProps) {
                                     className={`${styles.textarea} ${errors.siteList && styles.textareaError}`}
                                     placeholder="What divers need to know about this trip..."
                                     value={props.oldValues?.description}
+                                    readOnly
                                 />
                             </Label>  
                         </div>       
