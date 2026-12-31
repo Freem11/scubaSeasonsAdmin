@@ -11,7 +11,7 @@ import { useDiveSitesOldStore } from '../../features/diveSites/storeOld';
 // Dive Sites
 import { useDiveSitesStore } from '../../features/diveSites/store';
 // Review Photos
-import { SelectedPendingReviewPhotoContext } from '../../state/reviewPhotoEvals/selectedReviewPhotoContext';
+import { useReviewPhotosStore } from '../../features/reviewPhotos/store';
 // Partner Requests
 import { usePartnerRequestsStore } from '../../features/partnerRequests/store';
 // Trip Requests
@@ -96,7 +96,6 @@ export function useQueueEntries(): QueueEntries {
   const diveSitesSelected = useDiveSitesStore((s) => s.selected);
   const diveSitesItems = useDiveSitesStore((s) => s.items);
   // Review Photos
-  const reviewPhotos = useContext(SelectedPendingReviewPhotoContext);
   // Partner Requests
   // Trip Requests
   // Sea Life Headers
@@ -113,7 +112,7 @@ export function useQueueEntries(): QueueEntries {
     // Dive Sites
     't-3': useDiveSiteEntry(useStoreEntry(useDiveSitesStore), diveSitesSelected, diveSitesItems),
     // Review Photos
-    't-4': contextEntry(reviewPhotos.selectedReviewPhoto, reviewPhotos.setSelectedReviewPhoto),
+    't-4': useStoreEntry(useReviewPhotosStore),
     // Partner Requests
     't-5': useStoreEntry(usePartnerRequestsStore),
     // Trip Requests

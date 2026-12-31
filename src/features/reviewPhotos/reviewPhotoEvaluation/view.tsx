@@ -59,25 +59,39 @@ export default function ReviewPhotoEvalView(props: SeaLifePhotoEvalViewProps) {
         if (buttonPressed === 4 && props.photoRecord && props.diveSiteInfo) props.sightingPromote(props.photoRecord, props.diveSiteInfo, data.animal);
     };
     
+    // The order of the photo, the texts, the select and the buttons is the order of the old form.
     return (
-        <form onSubmit={handleSubmit(onSubmit, handleError)} className="cols col-12 mt-2 flex-column full-height">
-            <img src={`${cloudflareBucketUrl}${photoName}`} width={'60%'} height={'50%'} style={{marginTop: '5%'}} alt="Review" />
-                  
-            <div className="cols col-12 mt-2 flex-row-between">
-                <div className="col-10 flex-row-between mt-2" style={{alignItems: 'center', justifyContent: 'space-between'}}>
-                    <div className="col-2"/>
-                    <h6 className={style.tagBox}>Dive Date: {props.photoRecord?.dive_date}</h6>
-                    <h6 className={style.tagBox}>Dive Site: {props.diveSiteInfo?.name}</h6>
-                    <h6 className={style.tagBox}>Latitude: {props.diveSiteInfo?.lat}</h6>
-                    <h6 className={style.tagBox}>Longitude: {props.diveSiteInfo?.lng}</h6>
-                    <h6 className={style.tagBox}>Submitter: {props.photoRecord?.created_by}</h6>
-                </div>
+        <form onSubmit={handleSubmit(onSubmit, handleError)} className="ss-eval ss-eval--split">
+            <div className="ss-media ss-media--hero">
+                <img src={`${cloudflareBucketUrl}${photoName}`} alt="Review" />
             </div>
 
-            <div className="cols col-12 mt-2 flex-row-between">
-                <div className="col-2"/>
-                <div className="col-8">
-                    <h6 className={style.tagBox}>Species:</h6>
+            <div className="ss-eval_part">
+                <div className="ss-surface ss-card">
+                    <div className="ss-field ss-field--plain">
+                        <span className="ss-label">Dive Date: </span>
+                        <span className="ss-value">{props.photoRecord?.dive_date}</span>
+                    </div>
+                    <div className="ss-field">
+                        <span className="ss-label">Dive Site: </span>
+                        <span className="ss-value">{props.diveSiteInfo?.name}</span>
+                    </div>
+                    <div className={style.pair}>
+                        <div className="ss-field ss-field--plain">
+                            <span className="ss-label">Latitude: </span>
+                            <span className="ss-value">{props.diveSiteInfo?.lat}</span>
+                        </div>
+                        <div className="ss-field ss-field--plain">
+                            <span className="ss-label">Longitude: </span>
+                            <span className="ss-value">{props.diveSiteInfo?.lng}</span>
+                        </div>
+                    </div>
+                    <div className="ss-field">
+                        <span className="ss-label">Submitter: </span>
+                        <span className="ss-value">{props.photoRecord?.created_by}</span>
+                    </div>
+                    <div className="ss-field">
+                        <span className="ss-label">Species:</span>
                 <Controller
     name="animal"
     control={control}
@@ -101,25 +115,16 @@ export default function ReviewPhotoEvalView(props: SeaLifePhotoEvalViewProps) {
         );
     }}
 />
-                </div>
-                <div className="col-2"/>
-            </div>
 
-            <div className="cols col-12 mt-8 flex-row-between">
-                <div className="col-1"/>
-                <div className="col-2">
-                    <Button onClick={() => setButtonPressed(1)} className="btn-md bg-primary" type="submit" disabled={isSubmitting}>Approve</Button>
+                    </div>
                 </div>
-                <div className="col-2">
-                    <Button onClick={() => setButtonPressed(2)} className="btn-md" type="submit">Reject</Button>
+
+                <div className="ss-actions">
+                    <Button onClick={() => setButtonPressed(1)} variant="primary" type="submit" disabled={isSubmitting}>Approve</Button>
+                    <Button onClick={() => setButtonPressed(2)} variant="danger" type="submit">Reject</Button>
+                    <Button onClick={() => setButtonPressed(3)} variant="secondary" type="submit">Dive Site Header</Button>
+                    <Button onClick={() => setButtonPressed(4)} variant="secondary" type="submit">Sea Life Sighting</Button>
                 </div>
-                <div className="col-2">
-                    <Button onClick={() => setButtonPressed(3)} className="btn-md bg-primary" type="submit">Dive Site Header</Button>
-                </div>
-                <div className="col-2">
-                    <Button onClick={() => setButtonPressed(4)} className="btn-md bg-primary" type="submit">Sea Life Sighting</Button>
-                </div>
-                <div className="col-1"/>
             </div>
         </form>
     );
