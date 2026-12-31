@@ -46,7 +46,6 @@ export const updateItinerary = async (itinerary: ItineraryChange) => {
         BookingPage: itinerary.BookingPage,
         description: itinerary.description,
         price: itinerary.price,
-        shopId: itinerary.shopId,
         siteList: itinerary.siteList,
         startDate: itinerary.startDate,
         endDate: itinerary.endDate,
