@@ -158,6 +158,10 @@
         "passwordResetEmailSent": "Email Sent! Check Your Email For A Link To Reset Your Password",
         "passwordResetError": "Something went wrong. Please try again later"
       },
+      "PartnerRequestEval":
+      {
+        "notProvided": "Not provided"
+      },
       "AdminLayout":
       {
         "signOut": "Sign out",
