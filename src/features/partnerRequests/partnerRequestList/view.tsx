@@ -1,6 +1,5 @@
-import { useCallback, useContext, useEffect } from 'react';
+import { KeyboardEvent, useCallback, useContext, useEffect } from 'react';
 
-import style from './styles.module.scss';
 import { PartnerRequest } from '../../../shared/entities/partnerRequest';
 import { MapContext } from '../../../shared/ui/googleMap/mapContext';
 import { usePartnerRequestsStore } from '../store';
@@ -10,6 +9,14 @@ import { SitesArrayContext } from '../../../state/sitesArrayContext';
 
 type PartnerRequestListProps = {
     partnerRequestsList: PartnerRequest[] | null;
+};
+
+// Enter or Space on a row does the same as a click on the row.
+const clickWithKeyboard = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        event.currentTarget.click();
+    }
 };
 
 export default function PartnerRequestListView(props: PartnerRequestListProps) {
@@ -42,18 +49,22 @@ export default function PartnerRequestListView(props: PartnerRequestListProps) {
         }
     }, [props.partnerRequestsList, selectedPartnerRequest, setSelectedPartnerRequest, setupMap]);
 
+    // The root keeps `mt-4 flex-column`, and each row is a direct <div> child: the shell and the smoke runner find the rows with them.
     return (
-        <div className="mt-4 flex-column">
+        <div className="mt-4 flex-column ss-list">
             {props.partnerRequestsList &&
                 props.partnerRequestsList.map((record: PartnerRequest) => {
                     return (
                         <div
-                            className={style.cardMain}
+                            className={`ss-row ${selectedPartnerRequest?.id === record.id ? 'ss-row--selected' : ''}`}
                             key={record.id}
+                            role="button"
+                            tabIndex={0}
                             onClick={() => setupMap(record)}
+                            onKeyDown={clickWithKeyboard}
                         >
-                            <div className="py-2">
-                                <div>{record.businessName}</div>
+                            <div className="ss-row_text">
+                                <div className="ss-row_title">{record.businessName}</div>
                             </div>
                         </div>
                     );

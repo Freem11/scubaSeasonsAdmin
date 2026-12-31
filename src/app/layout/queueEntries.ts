@@ -13,7 +13,7 @@ import { useDiveSitesStore } from '../../features/diveSites/store';
 // Review Photos
 import { SelectedPendingReviewPhotoContext } from '../../state/reviewPhotoEvals/selectedReviewPhotoContext';
 // Partner Requests
-import { SelectedPartnerRequestContext } from '../../state/partnerRequestEvals/selectedPartnerRequestContext';
+import { usePartnerRequestsStore } from '../../features/partnerRequests/store';
 // Trip Requests
 import { SelectedTripRequestContext } from '../../state/tripRequestEvals/selectedTripRequestContext';
 // Sea Life Headers
@@ -98,7 +98,6 @@ export function useQueueEntries(): QueueEntries {
   // Review Photos
   const reviewPhotos = useContext(SelectedPendingReviewPhotoContext);
   // Partner Requests
-  const partnerRequests = useContext(SelectedPartnerRequestContext);
   // Trip Requests
   const tripRequests = useContext(SelectedTripRequestContext);
   // Sea Life Headers
@@ -117,7 +116,7 @@ export function useQueueEntries(): QueueEntries {
     // Review Photos
     't-4': contextEntry(reviewPhotos.selectedReviewPhoto, reviewPhotos.setSelectedReviewPhoto),
     // Partner Requests
-    't-5': contextEntry(partnerRequests.selectedPartnerRequest, partnerRequests.setSelectedPartnerRequest),
+    't-5': useStoreEntry(usePartnerRequestsStore),
     // Trip Requests
     't-6': contextEntry(tripRequests.selectedTripRequest, tripRequests.setSelectedTripRequest),
     // Photo Bucket: a tool, no record
