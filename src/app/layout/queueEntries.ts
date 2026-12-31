@@ -7,8 +7,7 @@ import { SitesArrayContext } from '../../state/sitesArrayContext';
 // Sea Life
 import { useSeaLifePhotosStore } from '../../features/seaLifePhotos/store';
 // Dive Sites OLD
-import { PendingDiveSitesContext } from '../../state/diveSiteEvals/diveSitesContext';
-import { SelectedPendingDiveSiteContext } from '../../state/diveSiteEvals/selectedDiveSiteContext';
+import { useDiveSitesOldStore } from '../../features/diveSites/storeOld';
 // Dive Sites
 import { useDiveSitesStore } from '../../features/diveSites/store';
 // Review Photos
@@ -91,8 +90,8 @@ function useDiveSiteEntry(base: QueueEntry, selected: { id: number } | null, lis
 export function useQueueEntries(): QueueEntries {
   // The values that the lines below read. A queue with `useStoreEntry` alone needs no value here.
   // Dive Sites OLD
-  const diveSitesOld = useContext(SelectedPendingDiveSiteContext);
-  const diveSitesOldList = useContext(PendingDiveSitesContext);
+  const diveSitesOldSelected = useDiveSitesOldStore((s) => s.selected);
+  const diveSitesOldItems = useDiveSitesOldStore((s) => s.items);
   // Dive Sites
   const diveSitesSelected = useDiveSitesStore((s) => s.selected);
   const diveSitesItems = useDiveSitesStore((s) => s.items);
@@ -112,7 +111,7 @@ export function useQueueEntries(): QueueEntries {
     // Sea Life
     't-1': useStoreEntry(useSeaLifePhotosStore),
     // Dive Sites OLD
-    't-2': useDiveSiteEntry(contextEntry(diveSitesOld.selectedPendingDiveSite, diveSitesOld.setSelectedPendingDiveSite), diveSitesOld.selectedPendingDiveSite, diveSitesOldList.pendingDiveSites),
+    't-2': useDiveSiteEntry(useStoreEntry(useDiveSitesOldStore), diveSitesOldSelected, diveSitesOldItems),
     // Dive Sites
     't-3': useDiveSiteEntry(useStoreEntry(useDiveSitesStore), diveSitesSelected, diveSitesItems),
     // Review Photos
