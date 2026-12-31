@@ -161,6 +161,7 @@
       "AdminLayout":
       {
         "signOut": "Sign out",
-        "signOutConfirm": "Sign out of the admin tool?"
+        "signOutConfirm": "Sign out of the admin tool?",
+        "signedInAs": "Signed in as"
       }
     }
