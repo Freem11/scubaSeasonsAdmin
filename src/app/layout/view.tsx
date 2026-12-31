@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import Tabs, { TabItem } from '../../shared/ui/tabs';
+import SignOutButton from './SignOutButton';
 import DiveSiteEval from '../../features/diveSites/diveSiteEvaluation';
 import UnverifiedDiveSiteEval from "../../features/diveSites/diveSiteEvaluationNew";
 import DiveSiteList from '../../features/diveSites/diveSiteList';
@@ -41,6 +42,7 @@ export default function LayoutMainView() {
         <div className="container-fluid">
             <div className="cols col-gapless">
                 <div className="col-4" style={{ overflowX: 'hidden', overflowY: 'scroll', height: '100vh' }}>
+                    <SignOutButton />
                     <Tabs data={tabs} onChange={setCurrentTab} />
                 </div>
                 <div className="col-8" style={{ overflowX: 'hidden', overflowY: 'scroll', height: '100vh' }}>

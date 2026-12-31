@@ -86,11 +86,14 @@ export const performPasswordReset = async (newPassowrd: string) => {
 };
 
 export const signOut = async () => {
-  const { error } = await supabase.auth.signOut();
+  // The scope `local` ends the session of this browser only. The default (`global`) ends each session of the account.
+  const { error } = await supabase.auth.signOut({ scope: 'local' });
 
   if (error) {
     console.log('couldn\'t logout,', error);
   }
+
+  return error;
 };
 
 export const userDelete = async (userIdValue: string) => {
