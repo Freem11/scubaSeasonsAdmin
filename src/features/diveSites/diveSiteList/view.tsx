@@ -1,9 +1,8 @@
 import {KeyboardEvent, useCallback, useContext, useEffect} from "react";
 
 import { useDiveSitesOldStore } from "../storeOld";
-import { SitesArrayContext } from "../../../state/sitesArrayContext";
-import { ShopsArrayContext } from '../../../state/shopsArrayContext';
 import { MapContext } from "../../../shared/ui/googleMap/mapContext";
+import { useMapStore } from "../../../shared/ui/googleMap/useMapStore";
 import { DiveSite } from "../../../shared/entities/diveSite";
 
 type DiveSiteListProps = {
@@ -22,24 +21,22 @@ export default function DiveSiteListView(props: DiveSiteListProps) {
     const { setInitialPoint, mapRef } = useContext(MapContext);
     const selectedPendingDiveSite = useDiveSitesOldStore((s) => s.selected);
     const setSelectedPendingDiveSite = useDiveSitesOldStore((s) => s.select);
-    const { sitesArray, setSitesArray } = useContext(SitesArrayContext);
-    const { setShopsArray } = useContext(ShopsArrayContext);
+    const proposedSites = useMapStore((s) => s.proposedSites);
+    const showSite = useMapStore((s) => s.showSite);
+    const clearProposed = useMapStore((s) => s.clearProposed);
 
     const setupMap = useCallback((record: DiveSite) => {
-        if(sitesArray.find(item => item.id === record.id)){
-            // const index = sitesArray.findIndex(item => item.id === record.id)
-            setSitesArray([])
-            // sitesArray.splice(index, 1);
+        if(proposedSites.find(item => item.id === record.id)){
+            clearProposed()
         } else {
-            setSitesArray([{id: record.id, lat: record.lat, lng: record.lng, name: record.name}])
+            showSite({id: record.id, lat: record.lat, lng: record.lng, name: record.name})
             setSelectedPendingDiveSite(record)
         }
 
-        setShopsArray([])
         setInitialPoint([record?.lat, record?.lng]);
 
         mapRef?.panTo({ lat: record?.lat, lng: record?.lng });
-    }, [mapRef, setInitialPoint, setSelectedPendingDiveSite, setShopsArray, setSitesArray, sitesArray]);
+    }, [clearProposed, mapRef, proposedSites, setInitialPoint, setSelectedPendingDiveSite, showSite]);
 
     useEffect(() => {
         if (props.pendingDiveSitesList && props.pendingDiveSitesList.length > 0 && !selectedPendingDiveSite) {

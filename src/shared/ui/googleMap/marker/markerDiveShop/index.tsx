@@ -1,8 +1,7 @@
-import { useContext } from 'react';
 import { Marker } from '@react-google-maps/api';
 import icon from '../../../../../assets/DiveCentre24x24.png';
 import iconGold from '../../../../../assets/AnchorGold.png';
-import { ShopsArrayContext } from '../../../../../state/shopsArrayContext';
+import { useMapStore } from '../../useMapStore';
 
 type MarkerDiveShopProps = {
   id:       number
@@ -11,11 +10,12 @@ type MarkerDiveShopProps = {
 };
 
 export function MarkerDiveShop(props: MarkerDiveShopProps) {
-  const { shopsArray } = useContext(ShopsArrayContext);
+  // The selector gives a boolean, so the marker renders again only when its own colour changes.
+  const isProposed = useMapStore((s) => s.proposedShops.some(item => item.id === props.id));
 
   return (
     <Marker
-      icon={shopsArray.find(item => item.id === props.id) ? iconGold : icon}
+      icon={isProposed ? iconGold : icon}
       title={props.title}
       position={props.position}
     >

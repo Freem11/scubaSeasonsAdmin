@@ -2,9 +2,8 @@ import { KeyboardEvent, useCallback, useContext, useEffect } from 'react';
 
 import { PartnerRequest } from '../../../shared/entities/partnerRequest';
 import { MapContext } from '../../../shared/ui/googleMap/mapContext';
+import { useMapStore } from '../../../shared/ui/googleMap/useMapStore';
 import { usePartnerRequestsStore } from '../store';
-import { ShopsArrayContext } from '../../../state/shopsArrayContext';
-import { SitesArrayContext } from '../../../state/sitesArrayContext';
 
 
 type PartnerRequestListProps = {
@@ -23,24 +22,20 @@ export default function PartnerRequestListView(props: PartnerRequestListProps) {
     const { setInitialPoint, mapRef } = useContext(MapContext);
     const selectedPartnerRequest = usePartnerRequestsStore((s) => s.selected);
     const setSelectedPartnerRequest = usePartnerRequestsStore((s) => s.select);
-    const { setShopsArray } = useContext(ShopsArrayContext);
-    const { setSitesArray } = useContext(SitesArrayContext);
+    const showShop = useMapStore((s) => s.showShop);
 
     const setupMap = useCallback((record: PartnerRequest) => {
-        setShopsArray([
-            {
-                id: record.id,
-                lat: record.latitude,
-                lng: record.longitude,
-                orgname: record.businessName,
-            },
-        ]);
+        showShop({
+            id: record.id,
+            lat: record.latitude,
+            lng: record.longitude,
+            orgname: record.businessName,
+        });
 
         setSelectedPartnerRequest(record);
-        setSitesArray([]);
         setInitialPoint([record?.latitude, record?.longitude]);
         mapRef?.panTo({ lat: record?.latitude, lng: record?.longitude });
-    }, [mapRef, setInitialPoint, setSelectedPartnerRequest, setShopsArray, setSitesArray]);
+    }, [mapRef, setInitialPoint, setSelectedPartnerRequest, showShop]);
 
     useEffect(() => {
         if (props.partnerRequestsList && props.partnerRequestsList.length > 0 && !selectedPartnerRequest) {

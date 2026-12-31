@@ -1,8 +1,7 @@
-import { useContext } from 'react';
 import { Marker } from '@react-google-maps/api';
 import icon from '../../../../../assets/AnchorBlue1.png';
 import iconGold from '../../../../../assets/AnchorGold.png';
-import { SitesArrayContext } from '../../../../../state/sitesArrayContext';
+import { useMapStore } from '../../useMapStore';
 
 type MarkerDiveSiteProps = {
   id:       number
@@ -11,11 +10,12 @@ type MarkerDiveSiteProps = {
 };
 
 export function MarkerDiveSite(props: MarkerDiveSiteProps) {
-  const { sitesArray } = useContext(SitesArrayContext);
+  // The selector gives a boolean, so the marker renders again only when its own colour changes.
+  const isProposed = useMapStore((s) => s.proposedSites.some(item => item.id === props.id));
 
   return (
     <Marker
-      icon={sitesArray.find(item => item.id === props.id) ? iconGold : icon}
+      icon={isProposed ? iconGold : icon}
       title={props.title}
       position={props.position}
     >
