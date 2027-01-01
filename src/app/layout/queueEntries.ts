@@ -1,7 +1,7 @@
-import { useContext, useMemo } from 'react';
+import { useMemo } from 'react';
 import { StoreApi, UseBoundStore } from 'zustand';
 import { ListStore } from '../../state/createListStore';
-import { SitesArrayContext } from '../../state/sitesArrayContext';
+import { useMapStore } from '../../shared/ui/googleMap/useMapStore';
 // The imports of each queue are below its name. A comment line is between two queues, so that a pull request
 // that changes one queue does not touch a line beside the lines of a different queue.
 // Sea Life
@@ -70,17 +70,17 @@ export function contextEntry<T>(selected: T | null, setSelected: (value: T | nul
  * The two dive site queues. Their row handler (`setupMap` in the list view) removes the map pin when the record
  * is in the pin list already. Each list selects its first row by itself, so a click on that row removed its pin.
  * Thus this helper adds two things to the entry of the queue (`base`): `selectedRow` (the shell does not send
- * that click to the row), and a `clearSelection` that empties the pin list also (the list then selects its
- * first row again, with its pin).
+ * that click to the row), and a `clearSelection` that removes the gold markers of the map store also (the list
+ * then selects its first row again, with its pin).
  */
 function useDiveSiteEntry(base: QueueEntry, selected: { id: number } | null, list: { id: number }[] | null): QueueEntry {
-  const { setSitesArray } = useContext(SitesArrayContext);
+  const clearProposed = useMapStore((s) => s.clearProposed);
   return {
     ...base,
     selectedRow:    selected && list ? list.findIndex((record) => record.id === selected.id) : -1,
     clearSelection: () => {
       base.clearSelection();
-      setSitesArray([]);
+      clearProposed();
     },
   };
 }

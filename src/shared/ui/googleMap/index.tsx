@@ -2,8 +2,7 @@ import { useContext, useEffect, useMemo, useState } from 'react';
 import { MapContext } from './mapContext';
 import { DiveSiteContext } from '../../../state/diveSiteContext';
 import { DiveShopContext } from '../../../state/diveShopContext';
-import { SitesArrayContext } from '../../../state/sitesArrayContext';
-import { ShopsArrayContext } from '../../../state/shopsArrayContext';
+import { useMapStore } from './useMapStore';
 import { debounce } from '../../helpers/debounce';
 import MapView from './view';
 
@@ -11,8 +10,8 @@ import MapView from './view';
 export default function MapLoader() {
   const mapContext = useContext(MapContext);
   const [tempMarker, setTempMarker] = useState<{ lat: number, lng: number } | null>(null);
-  const { sitesArray } = useContext(SitesArrayContext);
-  const { shopsArray } = useContext(ShopsArrayContext);
+  const proposedSites = useMapStore((s) => s.proposedSites);
+  const proposedShops = useMapStore((s) => s.proposedShops);
  
   const diveSiteContext = useContext(DiveSiteContext);
   const diveShopContext = useContext(DiveShopContext);
@@ -67,10 +66,10 @@ export default function MapLoader() {
       tempMarker={tempMarker}
       onLoad={handleOnLoad}
       handleBoundsChange={handleBoundsChange}
-      diveSites={sitesArray.length === 0 ? [] : diveSiteContext.basicCollection.items}
-      diveShops={shopsArray.length === 0 ? [] : diveShopContext.collection.items}
-      proposedSites={sitesArray}
-      proposedShops={shopsArray}
+      diveSites={proposedSites.length === 0 ? [] : diveSiteContext.basicCollection.items}
+      diveShops={proposedShops.length === 0 ? [] : diveShopContext.collection.items}
+      proposedSites={proposedSites}
+      proposedShops={proposedShops}
     />
   );
 }
