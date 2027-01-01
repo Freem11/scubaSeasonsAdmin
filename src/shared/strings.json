@@ -180,6 +180,8 @@
         "back": "Back",
         "backTo": "to",
         "roomToDeep": "Deep room",
-        "roomToLight": "Shallow room"
+        "roomToLight": "Shallow room",
+        "viewLoading": "Loading...",
+        "viewNotLoaded": "This page did not load. Load the admin tool again."
       }
     }

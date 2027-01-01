@@ -38,7 +38,7 @@ A feature is one tab: a list from the server, one selected row and an evaluation
 3. Add the store: `src/features/<feature>/store.ts` with `export const use<Feature>Store = createListStore<T>({ fetchItems })`. Write a store by hand only if the feature needs more than a list and a selection. A store written by hand must call `registerReset`.
 4. Add the list: `src/features/<feature>/<feature>List/index.tsx` calls `load()` on mount and reads `items`. `view.tsx` calls `select(record)` on a click.
 5. Add the evaluation: `src/features/<feature>/<feature>Evaluation/index.tsx` reads `selected`. After a write it calls `await load()` and `select(null)`.
-6. Add one line to the `tabs` array in `src/app/layout/view.tsx`.
+6. Add the tab in `src/app/layout/view.tsx`: one `lazyView` line for the list, one `lazyView` line for the evaluation, and one line in the `tabs` array. The browser gets the code of a tab when the user opens the tab for the first time.
 7. Run the three gates (`npm run typecheck`, `npm run lint`, `npm run build`) and open the tab in the browser.
 
 Rules for a store:

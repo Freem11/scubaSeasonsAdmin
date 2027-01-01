@@ -1,4 +1,4 @@
-import { FC, MouseEvent, ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { FC, lazy, LazyExoticComponent, MouseEvent, ReactNode, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import SignOutButton from './SignOutButton';
 import SideMenu from './SideMenu';
 import { QueueKey, useQueueEntries } from './queueEntries';
@@ -6,29 +6,57 @@ import { useRoom } from './useRoom';
 import Icon from '../../shared/icons/Icon';
 import screenData from '../../shared/strings.json';
 import './shell.css';
-import DiveSiteEval from '../../features/diveSites/diveSiteEvaluation';
-import UnverifiedDiveSiteEval from "../../features/diveSites/diveSiteEvaluationNew";
-import DiveSiteList from '../../features/diveSites/diveSiteList';
-import UnverfiedDiveSiteList from '../../features/diveSites/diveSiteListNew';
-import PartnerRequestList from '../../features/partnerRequests/partnerRequestList';
-import PartnerRequestEval from '../../features/partnerRequests/partnerRequestEvaluation';
-import SeaLifePhotoEval from '../../features/seaLifePhotos/seaLifePhotoEvaluation';
-import SeaLifePhotoList from '../../features/seaLifePhotos/seaLifePhotoList';
-import TripRequestList from "../../features/tripRequests/tripRequestList";
-import TripRequestEval from "../../features/tripRequests/tripRequestEvaluation";
-import ReviewPhotoList from '../../features/reviewPhotos/reviewPhotoList';
-import ReviewPhotoEval from '../../features/reviewPhotos/reviewPhotoEvaluation';
-import PhotoAuditTool from '../../features/photoAudit/index';
-import SeaLifeHeadersList from '../../features/seaLifeHeaders/seaLifeHeadersList';
-import SeaLifeHeadersEval from '../../features/seaLifeHeaders/seaLifeHeaders';
-import DiveSiteHeadersList from '../../features/diveSiteHeaders/diveSitesWithHeadersList';
-import DiveSiteWithHeaders from '../../features/diveSiteHeaders/diveSiteWithHeaderEvaluation';
+
+type ViewModule = { default: FC };
+
+// The text that shows in place of a view. `ss-tool` is a root class: the region then uses the tokens of the room.
+const viewLoading = (
+    <div className="ss-tool"><p className="ss-note" role="status">{screenData.AdminLayout.viewLoading}</p></div>
+);
+const ViewNotLoaded: FC = () => (
+    <div className="ss-tool"><p className="ss-note" role="alert">{screenData.AdminLayout.viewNotLoaded}</p></div>
+);
+
+// The build puts each view (a list, a record or a tool) in its own file. The browser gets the file when the user opens
+// the queue for the first time. `viewLoading` shows in the region until the file is there.
+// When the browser cannot get the file (no network, or a new build replaced the file), `ViewNotLoaded` shows in place
+// of the view. Without this, the error removes the full page.
+const lazyView = (load: () => Promise<ViewModule>): LazyExoticComponent<FC> =>
+    lazy(() => load().catch((error: unknown) => {
+        console.log('The view was not loaded,', error);
+        return { default: ViewNotLoaded };
+    }));
+
+// Sea Life is the queue that shows first after the sign-in. Its two files start to load when the tool starts,
+// so that they are there when the shell shows.
+const loadSeaLifePhotoList = () => import('../../features/seaLifePhotos/seaLifePhotoList');
+const loadSeaLifePhotoEval = () => import('../../features/seaLifePhotos/seaLifePhotoEvaluation');
+loadSeaLifePhotoList().catch(() => undefined);
+loadSeaLifePhotoEval().catch(() => undefined);
+
+const SeaLifePhotoList = lazyView(loadSeaLifePhotoList);
+const SeaLifePhotoEval = lazyView(loadSeaLifePhotoEval);
+const DiveSiteList = lazyView(() => import('../../features/diveSites/diveSiteList'));
+const DiveSiteEval = lazyView(() => import('../../features/diveSites/diveSiteEvaluation'));
+const UnverfiedDiveSiteList = lazyView(() => import('../../features/diveSites/diveSiteListNew'));
+const UnverifiedDiveSiteEval = lazyView(() => import('../../features/diveSites/diveSiteEvaluationNew'));
+const ReviewPhotoList = lazyView(() => import('../../features/reviewPhotos/reviewPhotoList'));
+const ReviewPhotoEval = lazyView(() => import('../../features/reviewPhotos/reviewPhotoEvaluation'));
+const PartnerRequestList = lazyView(() => import('../../features/partnerRequests/partnerRequestList'));
+const PartnerRequestEval = lazyView(() => import('../../features/partnerRequests/partnerRequestEvaluation'));
+const TripRequestList = lazyView(() => import('../../features/tripRequests/tripRequestList'));
+const TripRequestEval = lazyView(() => import('../../features/tripRequests/tripRequestEvaluation'));
+const PhotoAuditTool = lazyView(() => import('../../features/photoAudit/index'));
+const SeaLifeHeadersList = lazyView(() => import('../../features/seaLifeHeaders/seaLifeHeadersList'));
+const SeaLifeHeadersEval = lazyView(() => import('../../features/seaLifeHeaders/seaLifeHeaders'));
+const DiveSiteHeadersList = lazyView(() => import('../../features/diveSiteHeaders/diveSitesWithHeadersList'));
+const DiveSiteWithHeaders = lazyView(() => import('../../features/diveSiteHeaders/diveSiteWithHeaderEvaluation'));
 
 type QueueTab = {
     key:        QueueKey
     title:      string
     /** The list of the queue, or a tool that uses the full page. */
-    content:    FC
+    content:    LazyExoticComponent<FC>
     /** The record of the queue (the evaluation form). `null` = the queue has no record. */
     tabContent: ReactNode
 };
@@ -232,7 +260,9 @@ export default function LayoutMainView() {
                         onClick={onListClick}
                     >
                         <div className="ssrc-tabs_content ssrc-tabs_content--active">
-                            <tab.content />
+                            <Suspense fallback={viewLoading}>
+                                <tab.content />
+                            </Suspense>
                         </div>
                     </div>
 
@@ -243,7 +273,7 @@ export default function LayoutMainView() {
                             className={`ss-region ss-region--record col-8 ${showRecord ? '' : 'ss-region--off'}`}
                             aria-hidden={showRecord ? undefined : true}
                         >
-                            {tab.tabContent}
+                            <Suspense fallback={viewLoading}>{tab.tabContent}</Suspense>
                         </div>
                     )}
                 </main>
