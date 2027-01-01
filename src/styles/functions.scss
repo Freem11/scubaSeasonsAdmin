@@ -1,5 +1,6 @@
-@import "./variables.scss";
+@use "sass:map";
+@use "./variables";
 
 @function z-index($key) {
-    @return map-get($zIndexes, $key);
+    @return map.get(variables.$zIndexes, $key);
 }

@@ -1,8 +1,14 @@
 // The tokens and the shared classes of the admin tool. A @use rule must be the first rule of the file.
+@use "sass:meta";
 @use "./tokens";
 @use "./shared";
+// "as *" gives the variables no namespace. The files of spectre.css below read them without a namespace.
+@use "./variables" as *;
+@use "./mixins/stack";
+@use "./mixins/justify";
 
-@import "./variables.scss";
+// The files of spectre.css are not Sass modules: they read the variables and the mixins of the file that
+// loads them. Thus @import stays for them (spectre.css 0.5.9).
 
 // Spectre.css v#{$version} | MIT License | github.com/picturepan2/spectre
 // Some sections are not required right now so they are disabled to minimize the bundle size
@@ -54,10 +60,9 @@
 // Utility classes
 // @import "node_modules/spectre.css/src/animations";
 @import "node_modules/spectre.css/src/utilities";
-@import "./fonts.scss";
-@import "./mixins/stack.scss";
-@import "./mixins/blinking.scss";
-@import "./mixins/justify.scss";
+// meta.load-css puts the CSS of a file at this position, as @import did.
+@include meta.load-css("./fonts");
+@include meta.load-css("./mixins/blinking");
 
 @include padding-variant(4, $unit-4);
 @include padding-variant(6, $unit-6);
@@ -68,12 +73,12 @@
 @include margin-variant(8, $unit-8);
 @include margin-variant(10, $unit-10);
 
-@include justify-variant("end");
-@include justify-variant("center");
+@include justify.justify-variant("end");
+@include justify.justify-variant("center");
 
 @include bg-color-variant(".bg-white", $white);
 
-@include stack('stack-4', $unit-4);
+@include stack.stack('stack-4', $unit-4);
 
 .extra-shadow {
   box-shadow: 1px 1px 3px 3px rgba(0, 0, 0, 0.25);

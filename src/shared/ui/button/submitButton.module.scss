@@ -1,4 +1,4 @@
-@import '../../../styles/variables.scss';
+@use '../../../styles/variables';
 
 .button {
 	width: 100%;
@@ -14,15 +14,15 @@
 	text-transform: none;
 	border-bottom-left-radius: 2vw;
 	border-bottom-right-radius: 2vw;
-	border-color: $primary-color;
-	background-color: $primary-color;
+	border-color: variables.$primary-color;
+	background-color: variables.$primary-color;
 	cursor: pointer;
-	border-top: 1px solid $light-color;
+	border-top: 1px solid variables.$light-color;
   }
   
   .button:hover {
-	background-color: $primary-color-light;
-	border-color: $primary-color-light;
+	background-color: variables.$primary-color-light;
+	border-color: variables.$primary-color-light;
 	border-top: 1px solid #f0eeeb;
   }
 

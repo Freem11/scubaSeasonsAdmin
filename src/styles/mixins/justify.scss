@@ -1,10 +1,12 @@
+@use "../variables";
+
 @mixin justify-variant($justify-content: "flex-end") {
 
     .justify-#{$justify-content} {
         justify-content: #{$justify-content} !important;
     }
 
-    @each $size-name, $size-px in $responsive-breakpoints {
+    @each $size-name, $size-px in variables.$responsive-breakpoints {
         @media (max-width: #{$size-px}) {
 
             // .justify-content-sm-center
