@@ -6,10 +6,9 @@ import { PartnerRequestsContext } from '../../state/partnerRequestEvals/partnerR
 import { TripRequestsContext } from "../../state/tripRequestEvals/tripRequestContext";
 import { SeaLifePhoto } from "../../shared/entities/seaLifePhoto";
 import LayoutMainView from "./view";
+import { MapAreaDataLoader } from "../../shared/ui/googleMap/mapAreaDataLoader";
 import { DiveSite } from "../../shared/entities/diveSite";
-import { DiveSiteContextProvider } from "../../state/diveSiteContextProvider";
 import { PartnerRequest } from '../../shared/entities/partnerRequest';
-import { DiveShopContextProvider } from '../../state/diveShopContextProvider';
 import { TripRequest } from "../../shared/entities/tripRequest";
 import { ReviewPhotoWithInfo } from "../../shared/entities/reviewPhotoWithInfo";
 import { PendingReviewPhotosContext } from "../../state/reviewPhotoEvals/reviewPhotoContext";
@@ -26,8 +25,8 @@ export default function LayoutMain() {
   const [diveSitesWithHeaders, setDiveSitesWithHeaders] = useState<DiveSiteWithHeader[]>([])
 
   return (
-    <DiveSiteContextProvider>
-      <DiveShopContextProvider>
+    <>
+      <MapAreaDataLoader />
         <DiveSitesWithHeadersContext.Provider value={{ diveSitesWithHeaders, setDiveSitesWithHeaders}}>
         <UnverifiedDiveSitesContext.Provider value={{ unverifiedDiveSites, setUnverifiedDiveSites }}>
         <PendingDiveSitesContext.Provider value={{ pendingDiveSites, setPendingDiveSites }}>
@@ -43,7 +42,6 @@ export default function LayoutMain() {
         </PendingDiveSitesContext.Provider>
         </UnverifiedDiveSitesContext.Provider>
         </DiveSitesWithHeadersContext.Provider>
-      </DiveShopContextProvider>
-    </DiveSiteContextProvider>
+    </>
   )
 }
