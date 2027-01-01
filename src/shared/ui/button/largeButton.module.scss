@@ -1,13 +1,13 @@
-@import '../../../styles/variables.scss';
+@use '../../../styles/variables';
 
 .guideLaunch {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: $second-font-family;
+    font-family: variables.$second-font-family;
     font-weight: bold;
     font-size: 1.2vw;
-    background-color: $active-color;
+    background-color: variables.$active-color;
     width: 13vw;
     height: 5vh;
     text-align: center;
@@ -18,10 +18,10 @@
   }
   
   .guideLaunch:hover {
-    background-color: $hover-color;
+    background-color: variables.$hover-color;
   }
   .guideLaunch:active {
-    background-color: $active-color;
+    background-color: variables.$active-color;
   }
 
   .customStyle {
