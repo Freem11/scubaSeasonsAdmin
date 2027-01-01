@@ -6,6 +6,7 @@ import { removePhoto } from "../../../api/r2/cloudflareAWSCalls";
 import { getUnverifiedDiveSitesByID } from "../../../api/supabase/diveSiteSupabaseCalls";
 import { useReviewPhotosStore } from "../store";
 import { deleteReviewPhoto, updateDiveSitePhoto, updateWithDecision } from "../../../api/supabase/diveSiteReviewSupabaseCalls";
+import { grabUserNameById } from "../../../api/supabase/accountSupabaseCalls";
 import ReviewPhotoEvalView from "./view";
 import { DiveSite } from "../../../shared/entities/diveSite";
 import { DynamicSelectOptionsAnimals } from "../../../shared/entities/DynamicSelectOptionsAnimals";
@@ -20,6 +21,23 @@ export default function ReviewPhotoEval() {
   const reload = useReviewPhotosStore((s) => s.reload);
     
   const [diveSite, setDiveSite] = useState<DiveSite | null>(null)
+  // undefined = the read is not done; null = the profile has no user name (the page then shows the user id).
+  const [submitterName, setSubmitterName] = useState<string | null | undefined>(undefined)
+  const submitterId = selectedReviewPhoto?.created_by
+
+  // The record page shows the user name of the submitter. An answer for a record that is not shown now is dropped.
+  useEffect(() => {
+    let current = true;
+    setSubmitterName(undefined);
+    if (submitterId) {
+      grabUserNameById(submitterId).then((userName) => {
+        if (current) setSubmitterName(userName);
+      });
+    }
+    return () => {
+      current = false;
+    };
+  }, [submitterId]);
 
   useEffect(() => {
     if(selectedReviewPhoto?.divesite_id){
@@ -106,6 +124,7 @@ const PromoteToSighting = async (reviewPhoto: ReviewPhotoWithInfo, diveSiteInfo:
           <ReviewPhotoEvalView 
             photoRecord={selectedReviewPhoto}
             diveSiteInfo={diveSite}
+            submitterName={submitterName}
             getMoreAnimals={DynamicSelectOptionsAnimals.getMoreOptions}
             okPhoto={OkPhoto}
             rejectPhoto={RejectPhoto}
