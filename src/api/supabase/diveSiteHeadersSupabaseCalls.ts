@@ -1,6 +1,10 @@
 import { DiveSiteWithHeader } from "../../shared/entities/diveSiteWithHeader";
 import { supabase } from "./supabase";
 
+/**
+ * One row for each dive site that has header photo candidates. The record page reads all the candidates of the site.
+ * The row of a site is its selected candidate, or its first candidate when none is selected.
+ */
 export const getDiveSitesWithHeaders = async () => {
 
  const { data, error } = await supabase
@@ -22,7 +26,12 @@ export const getDiveSitesWithHeaders = async () => {
   }
 
   if (data) {
-    return data as unknown as DiveSiteWithHeader[];
+    const rowOfSite = new Map<number, DiveSiteWithHeader>();
+    for (const row of data as unknown as DiveSiteWithHeader[]) {
+      const kept = rowOfSite.get(row.dive_site_id);
+      if (!kept || (row.selected && !kept.selected)) rowOfSite.set(row.dive_site_id, row);
+    }
+    return Array.from(rowOfSite.values());
   }
 };
 
