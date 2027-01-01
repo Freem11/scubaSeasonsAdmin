@@ -1,15 +1,15 @@
 import { useContext } from 'react';
-import { SliderContext } from '../../reusables/slider/context';
+import { SliderContext } from '../../shared/ui/slider/context';
 import { Form } from './form';
 import SignUpPageView from './view';
-import { register, sessionCheck } from '../../apicalls/supabaseCalls/authenticateSupabaseCalls';
-import { createProfile } from '../../apicalls/supabaseCalls/accountSupabaseCalls';
-import { SessionContext } from '../../contexts/sessionContext';
+import { register, sessionCheck } from '../../api/supabase/authenticateSupabaseCalls';
+import { createProfile } from '../../api/supabase/accountSupabaseCalls';
+import { useSessionStore } from '../../state/useSessionStore';
 import { toast } from 'react-toastify';
-import screenData from '../../screenData.json';
+import screenData from '../../shared/strings.json';
 
 export default function SignUpPage() {
-  const { setActiveSession } = useContext(SessionContext);
+  const setSession = useSessionStore((s) => s.setSession);
   const { goToSlide } = useContext(SliderContext);
 
   const onSubmit = async (data: Form) => {
@@ -23,11 +23,7 @@ export default function SignUpPage() {
 
     if (session !== null) {
       await createProfile({ id: session.user.id, email: data.email });
-      await localStorage.setItem(
-        'token',
-        JSON.stringify(session.refresh_token),
-      );
-      setActiveSession(session);
+      setSession(session);
     } else {
       toast.error(screenData.SignUpPage.signUpError);
     }

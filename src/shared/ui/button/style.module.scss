@@ -1,0 +1,98 @@
+.button {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+}
+
+.iconLeft,
+.iconRight {
+	display: contents;
+
+	svg {
+		height: 100%;
+	}
+}
+
+.label {
+	// different padding for the label depends on the position of the icon
+	// if label is last child it means there is no icon on the right
+	// if label is first child it means there is no icon on the left
+	&>* {
+		padding: 0 0.3rem;
+	}
+
+	&:last-child>* {
+		padding-right: 1rem;
+	}
+
+	&:first-child>* {
+		padding-left: 1rem;
+	}
+}
+
+// The looks below use the tokens of the room (src/styles/tokens.scss). The `variant` prop selects one.
+// A button with a variant does not have the `btn` class of spectre.css.
+.themed {
+	box-sizing: border-box;
+	width: auto;
+	min-width: 120px;
+	min-height: 44px;
+	padding: 10px 20px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	font: inherit;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	transition: none;
+
+	&:hover:not(:disabled) {
+		box-shadow: 0 0 0 3px var(--ss-pill);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--ss-ring);
+		outline-offset: 2px;
+	}
+
+	&:disabled {
+		opacity: 0.55;
+		cursor: not-allowed;
+	}
+}
+
+.primary,
+.primary:hover {
+	border-color: var(--ss-act);
+	background-color: var(--ss-act);
+	color: var(--ss-on-act);
+}
+
+.secondary,
+.secondary:hover {
+	border-color: var(--ss-structure);
+	background-color: transparent;
+	color: var(--ss-structure);
+}
+
+.danger,
+.danger:hover {
+	border-color: var(--ss-danger);
+	background-color: var(--ss-danger-wash);
+	color: var(--ss-danger-text);
+}
+
+// A text button on the metal of the header.
+.quiet,
+.quiet:hover {
+	min-width: 0;
+	padding: 8px 14px;
+	border-color: transparent;
+	background-color: transparent;
+	color: var(--ss-chrome-fg);
+	font-weight: 600;
+	text-decoration: underline;
+}

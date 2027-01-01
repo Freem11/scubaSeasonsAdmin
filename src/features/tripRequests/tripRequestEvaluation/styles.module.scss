@@ -1,0 +1,79 @@
+// The record of the Trip Requests queue. The colours, the cards and the fields come from the shared classes
+// (src/styles/shared.scss): ss-eval, ss-columns, ss-surface, ss-card, ss-heading, ss-field, ss-label, ss-value,
+// ss-value--changed, ss-actions. This module holds only the layout that this form needs.
+
+// One line of the form: the icon, then the label above its value. A thin line is above each line.
+.line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--ss-line);
+}
+
+// The icon of a line. It has the colour of a heading.
+.icons {
+  display: flex;
+  flex: none;
+  color: var(--ss-structure);
+
+  svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    overflow: visible;
+  }
+}
+
+// The list of the dive sites of the trip, below its label.
+.sites {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--ss-line);
+}
+
+// The first part of a card has no line above it.
+.sitesFirst {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sitesHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+// The "Details" text box and its frame.
+.details {
+  width: 100%;
+}
+
+.textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 140px;
+  padding: 10px 12px;
+  border: 1px solid var(--ss-line);
+  border-radius: 8px;
+  background-color: var(--ss-soft);
+  color: var(--ss-fg);
+  font: inherit;
+  // The box grows with its text where the browser can do that. It has no resize handle, as before.
+  field-sizing: content;
+  max-height: 60vh;
+  resize: none;
+}
+
+.textarea::placeholder {
+  color: var(--ss-muted);
+}
+
+// The error state is a thicker bottom line, so it does not depend on a hue.
+.textareaError {
+  border-bottom: 3px solid var(--ss-danger-text);
+}

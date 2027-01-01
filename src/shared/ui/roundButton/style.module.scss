@@ -1,0 +1,33 @@
+@import '../../../styles/variables.scss';
+
+.button {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	pointer-events: all;
+	background-color: $themeWhite;
+	border: none;
+	border-radius: 50%;
+	// The tap target is 44 px by 44 px or more (the README, "How to style a feature tab", rule 7).
+	// The mark keeps its 20 px: 44 px - 2 x 12 px, as 36 px - 2 x 8 px before.
+	min-width: 44px;
+	min-height: 44px;
+	padding: 12px;
+	color: $primaryBlue;
+
+	&:hover,
+	&:focus {
+		background-color: $themeWhite
+	}
+
+}
+
+.icon {
+	display: contents;
+
+	svg,
+	img {
+		height: 100%;
+	}
+}

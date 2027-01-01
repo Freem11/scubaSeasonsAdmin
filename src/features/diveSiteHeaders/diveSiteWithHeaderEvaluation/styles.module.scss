@@ -1,0 +1,45 @@
+// The record of the Dive Site Headers queue. The colours, the cards and the text styles come from the shared classes
+// (src/styles/shared.scss): ss-eval, ss-surface, ss-card, ss-heading, ss-note, ss-media.
+// This module holds only the layout that this record needs.
+
+// The header image that the dive site has now.
+.current {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+// The frame of that photo (ss-media--hero shows the full photo). The limit keeps a small file sharp.
+.currentPhoto {
+  align-self: flex-start;
+  width: 100%;
+  max-width: 520px;
+}
+
+// The photos that the user can choose from.
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+// One photo option. A click makes it the header image.
+.option {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background-color: var(--ss-wash-sel);
+}
+
+// The option that is the header image now: a ring and a wash. The ring is a shape, so the state does not depend on a hue.
+.optionChosen {
+  border-color: var(--ss-ring);
+  background-color: var(--ss-wash-sel);
+}

@@ -1,0 +1,12 @@
+// The record of the Review Photos queue. The colours, the card and the fields come from the shared classes
+// (src/styles/shared.scss): ss-eval, ss-eval--split, ss-eval_part, ss-media, ss-surface, ss-card, ss-field, ss-label, ss-value, ss-actions.
+// This module holds only the layout that this form needs.
+
+// Latitude and longitude, side by side. A line above them divides the card.
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ss-line);
+}

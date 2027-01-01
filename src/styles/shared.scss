@@ -1,0 +1,333 @@
+// The shared classes of the admin tool. base.scss loads this file one time, with @use.
+// Each colour is a token of tokens.scss. README.md, section "How to style a feature tab", gives the rules.
+//
+// Root classes (one for each view; a root class also gives the region the tokens of the room):
+//   ss-list      the root of a list view. Each row is a direct <div> child.
+//   ss-eval      the root of an evaluation view (the record of a queue).
+//   ss-tool      the root of a tool that has no record (Photo Bucket).
+// Parts:
+//   ss-surface   the glass card          ss-card      the padding and the gaps of a card
+//   ss-row       a list row              ss-row--selected, ss-row--tile
+//   ss-badge     a pill with a word      ss-badge--gold, ss-badge--danger
+//   ss-field     a label with its value  ss-label, ss-value, ss-value--changed
+//   ss-media     a frame for a photo     ss-media--thumb, ss-media--tile, ss-media--hero
+//   ss-title, ss-heading, ss-note, ss-prose, ss-actions, ss-columns
+
+// ---------- Focus
+// Each control in the shell shows the ring of the room when the keyboard moves the focus to it.
+.ss-shell :focus-visible {
+  outline: 2px solid var(--ss-ring);
+  outline-offset: 2px;
+}
+
+// A user who asked the system for less motion gets no transition and no animation in the shell.
+@media (prefers-reduced-motion: reduce) {
+  .ss-shell *,
+  .ss-shell *::before,
+  .ss-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// ---------- The glass card
+.ss-surface {
+  position: relative;
+  border-radius: 12px;
+  background-color: var(--ss-surface);
+  background-image: var(--ss-fill);
+  box-shadow: var(--ss-glow);
+  color: var(--ss-fg);
+}
+
+// The seam: two thin lines at the top edge of a card. The light room has no seam (transparent tokens).
+.ss-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--ss-seam-core) 0 1px, var(--ss-seam-edge) 1px 2px, transparent 2px);
+}
+
+.ss-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px;
+}
+
+// ---------- A list view
+// The root keeps the classes `mt-4 flex-column`: the smoke runner finds the rows with them.
+.ss-list,
+.ss-list.flex-column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  color: var(--ss-fg);
+}
+
+.ss-list.mt-4 {
+  margin-top: 0 !important;
+}
+
+// Photo tiles in place of rows.
+.ss-list--grid,
+.ss-list--grid.flex-column {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.ss-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--ss-fg);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.ss-row:hover {
+  background-color: var(--ss-wash-sel);
+}
+
+// The selected row has a ring and a wash. The ring is a shape, so the state does not depend on a hue.
+.ss-row--selected {
+  border-color: var(--ss-ring);
+  background-color: var(--ss-wash-sel);
+}
+
+.ss-row--tile {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px;
+}
+
+.ss-row_text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ss-row_title {
+  font-weight: 600;
+}
+
+.ss-row_meta {
+  font-size: 13px;
+  color: var(--ss-muted);
+}
+
+// The muted colour on the wash of a row is below 4.5:1 in the deep room.
+.ss-row:hover .ss-row_meta,
+.ss-row--selected .ss-row_meta {
+  color: var(--ss-fg);
+}
+
+// ---------- A badge
+// A badge paints its wash on the surface colour. Its contrast is then the same on a row, on a selected row and on a card.
+.ss-badge {
+  display: inline-block;
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: var(--ss-surface);
+  background-image: linear-gradient(var(--ss-pill), var(--ss-pill));
+  color: var(--ss-fg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+// Gold = changed or pending.
+.ss-badge--gold {
+  background-image: linear-gradient(var(--ss-gold-wash), var(--ss-gold-wash));
+}
+
+.ss-badge--danger {
+  background-image: linear-gradient(var(--ss-danger-wash), var(--ss-danger-wash));
+  box-shadow: inset 0 0 0 1px var(--ss-danger);
+  color: var(--ss-danger-text);
+}
+
+// ---------- An evaluation view, and a tool
+.ss-eval,
+.ss-eval.flex-column,
+.ss-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: left;
+  color: var(--ss-fg);
+}
+
+// Photo on the left, fields on the right. One column in a narrow window.
+.ss-eval--split,
+.ss-eval--split.flex-column {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+  align-items: start;
+  gap: 20px;
+}
+
+@media (max-width: 1100px) {
+  .ss-eval--split,
+  .ss-eval--split.flex-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ss-eval_part {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+// Cards side by side (for example "Updated data" and "Original data"). They wrap in a narrow window.
+.ss-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.ss-title {
+  margin: 0;
+  color: var(--ss-fg);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-shadow: var(--ss-lip);
+}
+
+.ss-heading {
+  margin: 0;
+  color: var(--ss-structure);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.ss-note {
+  margin: 0;
+  color: var(--ss-muted);
+}
+
+// A text block keeps a line length that the eye can follow.
+.ss-prose {
+  max-width: 70ch;
+}
+
+.ss-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+// ---------- A field
+.ss-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--ss-line);
+  color: var(--ss-fg);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.ss-field--plain {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ss-label {
+  color: var(--ss-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.ss-value {
+  color: var(--ss-fg);
+  overflow-wrap: anywhere;
+}
+
+// A changed value has the gold wash and heavier text.
+.ss-value--changed {
+  align-self: flex-start;
+  margin-left: -6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: var(--ss-gold-wash);
+  font-weight: 600;
+}
+
+// ---------- A frame for a photo
+.ss-media {
+  box-sizing: border-box;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--ss-line);
+  border-radius: 10px;
+  background-color: var(--ss-soft);
+}
+
+.ss-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+// A small photo at the start of a row.
+.ss-media--thumb {
+  flex: none;
+  width: 96px;
+  height: 72px;
+}
+
+// The photo of a tile (ss-row--tile).
+.ss-media--tile {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.ss-media--thumb img,
+.ss-media--tile img {
+  object-fit: cover;
+}
+
+// The large photo of a record. It uses the room of the page, but it stays in the window.
+.ss-media--hero img {
+  height: auto;
+  max-height: 68vh;
+}

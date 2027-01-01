@@ -1,0 +1,8 @@
+// The list of the Sea Life Headers queue. The colours and the row come from the shared classes
+// (src/styles/shared.scss): ss-list, ss-row, ss-row_text, ss-row_title.
+
+// A species with no header image. The broken border shows the state, not only the colour.
+.noImage {
+    border: 2px dashed var(--ss-structure);
+    background-color: var(--ss-gold-wash);
+}

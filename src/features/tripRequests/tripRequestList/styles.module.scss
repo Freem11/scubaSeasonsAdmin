@@ -1,0 +1,7 @@
+// The list of the Trip Requests queue. The colours and the row come from the shared classes
+// (src/styles/shared.scss): ss-list, ss-row, ss-row_text, ss-row_title.
+
+// A request that removes a trip: a mark at the left edge. The text of the row says "Delete" also.
+.deleteRequest {
+    box-shadow: inset 3px 0 0 var(--ss-danger);
+}
