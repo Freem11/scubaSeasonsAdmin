@@ -101,6 +101,23 @@ export const grabProfileById = async (id: string) => {
   }
 };
 
+/** The user name of a profile, or null when the profile does not exist, has no user name, or the read fails. */
+export const grabUserNameById = async (id: string): Promise<string | null> => {
+  const { data, error } = await supabase
+    .from('UserProfiles')
+    .select('UserName')
+    .eq('UserID', id)
+    .limit(1);
+
+  if (error) {
+    console.log('couldn\'t do it,', error);
+    return null;
+  }
+
+  const userName: unknown = data?.[0]?.UserName;
+  return typeof userName === 'string' && userName !== '' ? userName : null;
+};
+
 export const grabProfileByUserName = async (userName: string) => {
   const { data, error } = await supabase
     .from('UserProfiles')

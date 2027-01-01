@@ -14,6 +14,8 @@ type SeaLifePhotoEvalViewProps = {
     values?:           Form
     photoRecord:       ReviewPhotoWithInfo | null
     diveSiteInfo:      DiveSite | null
+    /** The user name of the submitter. undefined = not read yet. null = no user name: the user id shows. */
+    submitterName:     string | null | undefined
     getMoreAnimals:    GetMoreOptions
     okPhoto:           (reviewPhotoId: number) => void;
     rejectPhoto:       (reviewPhotoId: number) => void;
@@ -88,7 +90,7 @@ export default function ReviewPhotoEvalView(props: SeaLifePhotoEvalViewProps) {
                     </div>
                     <div className="ss-field">
                         <span className="ss-label">Submitter: </span>
-                        <span className="ss-value">{props.photoRecord?.created_by}</span>
+                        <span className="ss-value">{props.submitterName === undefined ? '' : props.submitterName ?? props.photoRecord?.created_by}</span>
                     </div>
                     <div className="ss-field">
                         <span className="ss-label">Species:</span>
