@@ -1,8 +1,4 @@
 import { KeyboardEvent } from "react";
-import { useSeaLifePhotosStore } from "../../seaLifePhotos/store";
-import { useDiveSitesOldStore } from "../../diveSites/storeOld";
-import { usePartnerRequestsStore } from '../../partnerRequests/store';
-import { useTripRequestsStore } from "../../tripRequests/store";
 import { ReviewPhotoWithInfo } from "../../../shared/entities/reviewPhotoWithInfo";
 import { useReviewPhotosStore } from "../store";
 import { cloudflareBucketUrl } from "../../../api/r2/globalVariables";
@@ -20,20 +16,12 @@ const clickWithKeyboard = (event: KeyboardEvent<HTMLDivElement>) => {
 };
 
 export default function ReviewPhotoListView(props: ReviewPhotoListProps) {
-    const setSelectedSeaLife = useSeaLifePhotosStore((s) => s.select);
-    const setSelectedPendingDiveSite = useDiveSitesOldStore((s) => s.select);
-    const setSelectedPartnerRequest = usePartnerRequestsStore((s) => s.select);
-    const setSelectedTripRequest = useTripRequestsStore((s) => s.select);
     const selectedReviewPhoto = useReviewPhotosStore((s) => s.selected);
     const setSelectedReviewPhoto = useReviewPhotosStore((s) => s.select);
     
        
     const setupReviewPhoto = (record: ReviewPhotoWithInfo) => {
         setSelectedReviewPhoto(record)
-        setSelectedSeaLife(null)
-        setSelectedPendingDiveSite(null)
-        setSelectedPartnerRequest(null)
-        setSelectedTripRequest(null)
     };
 
     console.log(props.photoRecords)
