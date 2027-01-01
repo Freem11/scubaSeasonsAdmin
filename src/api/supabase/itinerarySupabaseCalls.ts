@@ -51,7 +51,8 @@ export const updateItinerary = async (itinerary: ItineraryChange) => {
         endDate: itinerary.endDate,
       },
     ])
-    .eq('id', itinerary.OriginalItineraryID);
+    .eq('id', itinerary.OriginalItineraryID)
+    .select('id');
 
     return {
       data: data,
@@ -66,7 +67,8 @@ export const updateItinerary = async (itinerary: ItineraryChange) => {
         deleted_at : new Date(),
       },
     ])
-    .eq('id', itinerary.OriginalItineraryID);
+    .eq('id', itinerary.OriginalItineraryID)
+    .select('id');
     
     return {
       data: response.data,
