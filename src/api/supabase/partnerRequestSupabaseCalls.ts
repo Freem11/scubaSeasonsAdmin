@@ -1,8 +1,11 @@
 import { PartnerRequest } from '../../shared/entities/partnerRequest';
 import { supabase } from "./supabase";
 
+/** The partner requests with no decision. `validated` is null until "Approve" (true) or "Reject" (false) writes it. */
 export const partnerRequests = async () => {
-  const response = await supabase.rpc("get_partnerrequests_with_useremail");
+  const response = await supabase
+    .rpc("get_partnerrequests_with_useremail")
+    .is("validated", null);
 
   if (response.error) {
     console.log("couldn't do it 52,", response.error);
